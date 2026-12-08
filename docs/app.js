@@ -2,6 +2,8 @@
 
 const {courses, roles, sources, levels, terminal, courseStory, roleStory} = globalThis.courseAtlas;
 const sound = globalThis.sceneSound;
+const english = document.documentElement.lang.startsWith("en");
+const ui = (chinese, translation) => english ? translation : chinese;
 const $ = id => document.getElementById(id);
 const courseById = new Map(courses.map(course => [course.id, course]));
 const roleById = new Map(roles.map(role => [role.id, role]));
@@ -25,7 +27,12 @@ const state = {
   format: "code",
   resultsReady: false,
 };
-const labels = {covered: "已覆盖", partial: "部分覆盖", related: "仅主题相关", missing: "待补强"};
+const labels = {
+  covered: ui("已覆盖", "Covered"),
+  partial: ui("部分覆盖", "Partly covered"),
+  related: ui("仅主题相关", "Related topic"),
+  missing: ui("待补强", "Needs practice"),
+};
 
 function node(tag, className, text) {
   const element = document.createElement(tag);
@@ -60,7 +67,7 @@ function renderSound() {
   const control = $("sound");
   const playing = sound.isPlaying();
   control.setAttribute("aria-pressed", String(playing));
-  control.title = playing ? "静音" : "播放音乐和音效";
+  control.title = playing ? ui("静音", "Mute sound") : ui("播放音乐和音效", "Turn sound on");
 }
 $("sound").addEventListener("click", () => {
   sound.setEnabled(!sound.isPlaying());
@@ -107,7 +114,8 @@ function createStory(route) {
   const jdExcerpt = requirement.parts[0].focus;
   return {
     courseFirst, data, source, course, role, jdExcerpt,
-    title: courseFirst ? "从课程原文到岗位" : "从岗位 JD 到课程",
+    title: courseFirst ? ui("从课程原文到岗位", "From a course outline to a role")
+      : ui("从岗位 JD 到课程", "From a job description to a course"),
     nextRoute: courseFirst ? "match-role" : "match-course",
   };
 }
@@ -125,13 +133,13 @@ function prepareStory(story) {
   contextQuotes = [];
 
   if (courseFirst) {
-    storyHeading(first, "课程大纲", courseName);
+    storyHeading(first, ui("课程大纲", "Course outline"), courseName);
     const list = node("div", "story-excerpts");
     contextQuotes = data.context.map(excerpt => quote(excerpt));
     list.append(...contextQuotes);
     list.append(quote(source.quote, data.verb));
     first.append(list);
-    storyHeading(entity, "课程能力", data.topic);
+    storyHeading(entity, ui("课程能力", "Course outcome"), data.topic);
     const tags = node("div", "story-tags");
     tags.append(node("span", null, `Action · ${data.action}`),
       node("span", null, `Level · L${source.level} ${levels[source.level - 1].name}`));
@@ -139,10 +147,10 @@ function prepareStory(story) {
     storyHeading(last, role.name, data.requirementLabel);
     last.append(quote(jdExcerpt));
   } else {
-    storyHeading(first, "岗位 JD", role.name);
+    storyHeading(first, ui("岗位 JD", "Job description"), role.name);
     first.append(quote(jdExcerpt, "full-stack applications"));
-    storyHeading(entity, "拆出可对照的需求", data.topic);
-    storyHeading(last, "课程大纲", courseName);
+    storyHeading(entity, ui("拆出可对照的需求", "Requirement to compare"), data.topic);
+    storyHeading(last, ui("课程大纲", "Course outline"), courseName);
     last.append(quote(source.quote, source.focus));
   }
   storySummary.textContent = data.summary;
@@ -194,7 +202,7 @@ function paintStory(time) {
       if (index === phase) button.setAttribute("aria-current", "step");
       else button.removeAttribute("aria-current");
     });
-    storyContinue.textContent = phase === 3 ? "进入匹配" : "跳到匹配";
+    storyContinue.textContent = phase === 3 ? ui("进入匹配", "Explore matches") : ui("跳到匹配", "Skip to matches");
   }
   setStoryVisibility(storyNodes[1], time >= 4850);
   setStoryVisibility(storyNodes[2], time >= 7620);
@@ -209,7 +217,8 @@ function setStoryVisibility(element, visible) {
 
 function renderStoryControls() {
   const finished = storyElapsed >= storyDuration;
-  storyToggle.textContent = finished ? "重播" : storyFrameRequest === undefined ? "播放" : "暂停";
+  storyToggle.textContent = finished ? ui("重播", "Replay")
+    : storyFrameRequest === undefined ? ui("播放", "Play") : ui("暂停", "Pause");
   storyToggle.hidden = reduced.matches && !finished;
 }
 
@@ -353,12 +362,16 @@ function renderMatch(reveal = false) {
   const ranking = fromRole ? courseRanking(role) : roleRanking();
   const current = fromRole ? bestCourse(ranking) : bestRole(ranking);
   const inputReady = fromRole ? Boolean(role) : Boolean(state.selected.size);
-  $("match-title").textContent = fromRole ? "从岗位找课" : "从课程找岗位";
-  $("source-title").textContent = fromRole ? "感兴趣的岗位" : "学过或感兴趣的课";
-  $("target-title").textContent = fromRole ? "推荐课程" : "可尝试岗位";
-  $("match-note").textContent = !inputReady ? (fromRole ? "先选一个岗位" : "先选至少一门课")
-    : !winningItem(ranking) ? (fromRole ? "课库暂无明确匹配" : "这组课程暂无明确匹配")
-      : fromRole ? "" : `已选 ${state.selected.size} 门课`;
+  $("match-title").textContent = fromRole ? ui("从岗位找课", "Find courses for a role") : ui("从课程找岗位", "Find roles from your courses");
+  $("source-title").textContent = fromRole ? ui("感兴趣的岗位", "Choose a role") : ui("学过或感兴趣的课", "Choose your courses");
+  $("target-title").textContent = fromRole ? ui("推荐课程", "Recommended courses") : ui("可尝试岗位", "Roles to explore");
+  const count = state.selected.size;
+  $("match-note").textContent = !inputReady
+    ? (fromRole ? ui("先选一个岗位", "Choose a role first") : ui("先选至少一门课", "Choose at least one course"))
+    : !winningItem(ranking)
+      ? (fromRole ? ui("课库暂无明确匹配", "No direct matches in the course library")
+        : ui("这组课程暂无明确匹配", "No direct matches for these courses"))
+      : fromRole ? "" : ui(`已选 ${count} 门课`, `${count} ${count === 1 ? "course" : "courses"} selected`);
   $("enter-scanner").disabled = !inputReady;
 
   const makeTarget = ({item, covered, percent}) => ({
@@ -398,10 +411,10 @@ function renderDeck(track, entries, isResult = false) {
     if (!action) card.setAttribute("aria-disabled", "true");
     if (score !== undefined) card.dataset.score = positive ? "positive" : "zero";
     const header = node("span", "card-meta");
-    header.append(node("span", "card-code", item.code ?? "岗位"));
+    header.append(node("span", "card-code", item.code ?? ui("岗位", "Role")));
     if (score !== undefined) header.append(node("strong", "card-score", `${score}%`));
     card.append(header, node("strong", "card-title", item.label ?? item.name),
-      score === undefined ? node("span", "card-description", item.what) : node("span", "card-evidence", "看匹配依据"));
+      score === undefined ? node("span", "card-description", item.what) : node("span", "card-evidence", ui("看匹配依据", "View evidence")));
     card.title = item.what;
     card.addEventListener("keydown", event => {
       const keys = ["ArrowLeft", "ArrowRight", "Home", "End"];
@@ -610,7 +623,7 @@ reduced.addEventListener("change", () => {
 
 const library = $("library");
 function openLibrary() {
-  $("library-hint").textContent = "点课程加入，或移除已选课程。";
+  $("library-hint").textContent = ui("点课程加入，或移除已选课程。", "Select a course to add or remove it.");
   const items = courses.map(course => {
     const item = button("library-item", null, () => toggleCourse(course.id));
     item.dataset.course = course.id;
@@ -631,7 +644,7 @@ function updateLibrary() {
     item.setAttribute("aria-pressed", String(added));
     item.lastElementChild.textContent = added ? "✓" : "+";
   }
-  $("library-status").textContent = `已选 ${selected.size} 门`;
+  $("library-status").textContent = ui(`已选 ${selected.size} 门`, `${selected.size} selected`);
 }
 
 $("open-scan-library").addEventListener("click", openLibrary);
@@ -704,12 +717,12 @@ function renderTray() {
       const item = button("tray-item", null, () => toggleCourse(id));
       item.dataset.course = id;
       item.title = course.name;
-      item.setAttribute("aria-label", `移除 ${course.label}`);
+      item.setAttribute("aria-label", ui(`移除 ${course.label}`, `Remove ${course.label}`));
       item.append(brief(course), node("span", "tray-mark", "×"));
       tray.append(item);
     }
   } else if (!tray.childElementCount) {
-    tray.append(node("p", "empty-courses", "还没加课"));
+    tray.append(node("p", "empty-courses", ui("还没加课", "No courses selected")));
   }
   if (focused && !selected.has(focused)) $("open-scan-library").focus({preventScroll: true});
   $("selected-count").textContent = selected.size;
@@ -746,7 +759,8 @@ function renderScan() {
   const ids = fromRole && state.reviewCourse ? new Set([state.reviewCourse])
     : fromRole && !selected.size && course ? new Set([course.id]) : selected;
 
-  $("scanner-title").textContent = fromRole ? "这个岗位该选什么课？" : "我能尝试哪些岗位？";
+  $("scanner-title").textContent = fromRole ? ui("这个岗位该选什么课？", "Which courses suit this role?")
+    : ui("我能尝试哪些岗位？", "Which roles could I explore?");
   updateTitleLink("back-to-pair", fromRole ? "match-role" : "match-course");
   $("course-recommendations").hidden = !fromRole;
   $("role-recommendations").hidden = fromRole || !selected.size;
@@ -765,8 +779,9 @@ function renderScan() {
 
   const empty = $("scan-empty");
   empty.hidden = Boolean(role) && (fromRole || Boolean(winningItem(roleList)));
-  empty.textContent = fromRole ? "先回卡牌选一个岗位"
-    : selected.size ? "这组课程暂无明确匹配" : "先加一门课，看看有哪些岗位";
+  empty.textContent = fromRole ? ui("先回卡牌选一个岗位", "Go back to the cards and choose a role")
+    : selected.size ? ui("这组课程暂无明确匹配", "No direct matches for these courses")
+      : ui("先加一门课，看看有哪些岗位", "Add a course to explore roles");
   $("result-detail").hidden = !role;
   renderTray();
   if (!role) {
@@ -777,25 +792,26 @@ function renderScan() {
   const result = evaluate(role, ids);
   if (tilesFor !== role.id) buildTiles(role);
   $("comparison-caption").textContent = fromRole && course && (state.reviewCourse || !selected.size)
-    ? `课程对比 · ${course.label}` : "课程组合";
+    ? ui(`课程对比 · ${course.label}`, `Course comparison · ${course.label}`) : ui("课程组合", "Course combination");
   $("role-name").textContent = role.name;
   $("role-description").textContent = role.what;
   $("coverage-percent").textContent = `${result.percent}%`;
   $("coverage-meter").style.transform = `scaleX(${result.covered / result.total})`;
   $("gap-filter").setAttribute("aria-pressed", String(state.showGaps));
-  $("gap-filter").textContent = state.showGaps ? "显示全部" : "看怎么补";
+  $("gap-filter").textContent = state.showGaps ? ui("显示全部", "Show all") : ui("看怎么补", "Show gaps");
   for (const req of result.requirements) {
     const {tile, bits, caption} = tiles.get(req.id);
     tile.dataset.state = req.status;
     tile.hidden = state.showGaps && req.status === "covered";
-    caption.textContent = state.showGaps ? `${req.parts.length - req.covered} 项待补强` : labels[req.status];
+    const gaps = req.parts.length - req.covered;
+    caption.textContent = state.showGaps ? ui(`${gaps} 项待补强`, `${gaps} ${gaps === 1 ? "gap" : "gaps"}`) : labels[req.status];
     req.parts.forEach((part, index) => {
       bits[index].dataset.state = part.status;
       bits[index].hidden = state.showGaps && part.status === "covered";
     });
   }
   $("no-gaps").hidden = !state.showGaps || result.requirements.some(req => req.status !== "covered");
-  $("scan-status").textContent = `${role.name}，岗位需求覆盖 ${result.percent}%`;
+  $("scan-status").textContent = ui(`${role.name}，岗位需求覆盖 ${result.percent}%`, `${role.name}, ${result.percent}% of requirements covered`);
 }
 
 const evidence = $("evidence");
@@ -814,14 +830,14 @@ function openEvidence(role, id) {
     const columns = node("div", "quotes");
     const courseQuote = node("div", "quote");
     const jdQuote = node("div", "quote");
-    jdQuote.append(node("h4", null, "岗位 JD"), quote(req.quote, part.focus));
+    jdQuote.append(node("h4", null, ui("岗位 JD", "Job description")), quote(req.quote, part.focus));
     columns.append(courseQuote, jdQuote);
 
     const gap = node("div", "evidence-gap");
     const gapText = node("p");
-    gap.append(node("h4", null, "岗位还要求什么"), gapText);
+    gap.append(node("h4", null, ui("岗位还要求什么", "What the role still requires")), gapText);
     const next = node("div", "evidence-next");
-    next.append(node("h4", null, "下一步怎么补"), node("p", null, part.gap));
+    next.append(node("h4", null, ui("下一步怎么补", "What to practise next")), node("p", null, part.gap));
     const priority = {covered: 0, partial: 1, related: 2};
     const links = [...part.links].sort((a, b) =>
       Number(ids.has(sources[b.reference].course)) - Number(ids.has(sources[a.reference].course))
@@ -832,23 +848,23 @@ function openEvidence(role, id) {
       const link = links[index];
       const source = sources[link.reference];
       const course = courseById.get(source.course);
-      courseQuote.replaceChildren(node("h4", null, "课程大纲"),
+      courseQuote.replaceChildren(node("h4", null, ui("课程大纲", "Course outline")),
         node("p", "quote-origin", `${course.code} ${course.label} · ${source.origin}`), quote(source.quote, source.focus));
       if (source.level) {
         const level = levels[source.level - 1];
         const explanation = node("details", "evidence-level");
-        explanation.append(node("summary", null, `课程 L${source.level} · ${level.name}`),
+        explanation.append(node("summary", null, ui(`课程 L${source.level} · ${level.name}`, `Course L${source.level} · ${level.name}`)),
           node("p", null, level.reference === link.reference ? level.reason
-            : `本条大纲以「${source.focus}」为依据，归入「${level.name}」。`));
+            : ui(`本条大纲以「${source.focus}」为依据，归入「${level.name}」。`, `The phrase “${source.focus}” supports the level ${level.name}.`)));
         explanation.addEventListener("toggle", () => { if (explanation.open) sound.play("dial", source.level); });
         courseQuote.append(explanation);
       }
-      gapText.textContent = `${part.label}。 ${link.note}`;
+      gapText.textContent = ui(`${part.label}。 ${link.note}`, `${part.label}. ${link.note}`);
       gap.hidden = part.status === "covered" && link.kind === "covered" && ids.has(course.id);
       next.hidden = gap.hidden;
       courseQuote.querySelector(".add-course")?.remove();
       if (!selected.has(course.id)) {
-        const add = button("button quiet add-course", "加入这门课", () => {
+        const add = button("button quiet add-course", ui("加入这门课", "Add this course"), () => {
           evidence.close();
           state.reviewCourse = null;
           toggleCourse(course.id);
@@ -868,15 +884,16 @@ function openEvidence(role, id) {
       });
       showLink(0);
     } else {
-      courseQuote.append(node("h4", null, "课程大纲"), node("p", null, "课库暂无对应片段。"));
-      gapText.textContent = "现有课程片段中没有找到这一项的证据。";
+      courseQuote.append(node("h4", null, ui("课程大纲", "Course outline")),
+        node("p", null, ui("课库暂无对应片段。", "No matching excerpt in the course library.")));
+      gapText.textContent = ui("现有课程片段中没有找到这一项的证据。", "The course excerpts do not show evidence for this requirement.");
     }
     section.append(header);
     if (picks.childElementCount) section.append(picks);
     section.append(columns, gap, next);
     return section;
   });
-  const levelsLink = node("a", "plain-link level-link", "课程怎么分级？");
+  const levelsLink = node("a", "plain-link level-link", ui("课程怎么分级？", "How are course levels assigned?"));
   levelsLink.href = "#depth";
   levelsLink.dataset.route = "depth";
   levelsLink.addEventListener("click", () => evidence.close());
@@ -895,7 +912,7 @@ const ticks = levels.map((level, index) => {
   const tick = button(null, null, () => setLevel(index + 1));
   tick.setAttribute("aria-label", `L${index + 1} ${level.name}`);
   tick.append(node("strong", null, `L${index + 1}`), node("span", "tick-wide", level.name),
-    node("span", "tick-compact", level.name.replace("与", "")));
+    node("span", "tick-compact", ui(level.name.replace("与", ""), ["Know", "Explain", "Apply", "Evaluate", "Design"][index])));
   return tick;
 });
 $("ticks").append(...ticks);
@@ -931,8 +948,10 @@ function renderTerminal() {
   const result = terminal[state.query];
   const container = $("terminal-content");
   const language = state.query === "shacl" ? "SHACL" : "SPARQL";
-  $("terminal-status").textContent = state.resultsReady ? `${language} · ${result.rows.length} 行构建结果` : language;
-  $("run").textContent = state.query === "shacl" ? "核验" : "运行";
+  const count = result.rows.length;
+  $("terminal-status").textContent = state.resultsReady
+    ? ui(`${language} · ${count} 行构建结果`, `${language} · ${count} saved ${count === 1 ? "result" : "results"}`) : language;
+  $("run").textContent = state.query === "shacl" ? ui("核验", "Validate") : ui("运行", "Run");
   for (const option of queries) option.setAttribute("aria-pressed", String(option.dataset.query === state.query));
   for (const option of formats) {
     option.disabled = option.dataset.format !== "code" && !state.resultsReady;

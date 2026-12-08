@@ -1,0 +1,585 @@
+@prefix kg: <https://example.org/curriculum-workforce/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://example.org/curriculum-workforce/assessment/developer/cloud/1/web-cloud> a kg:Assessment ;
+    rdfs:label "Use cloud services to improve a web application" ;
+    kg:course <https://example.org/curriculum-workforce/course/4> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/web-cloud> ;
+    kg:limitation "Compare managed hosting and containers, then choose an architecture that can scale." ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/developer/cloud> ;
+    kg:status "supported" ;
+    kg:supportedScope "The course considers cloud services for simpler website implementation and covers website performance optimisation." ;
+    kg:task <https://example.org/curriculum-workforce/task/developer/cloud/1> .
+
+<https://example.org/curriculum-workforce/assessment/developer/cloud/2/web-cloud> a kg:Assessment ;
+    rdfs:label "Practise cloud deployment and maintenance" ;
+    kg:course <https://example.org/curriculum-workforce/course/4> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/web-cloud> ;
+    kg:limitation "Deploy to the specified cloud platform and document load, alerts and a rollback plan." ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/developer/cloud> ;
+    kg:status "partial" ;
+    kg:supportedScope "The course mentions cloud services and optimisation. Deployment to a specific platform needs its own project evidence." ;
+    kg:task <https://example.org/curriculum-workforce/task/developer/cloud/2> .
+
+<https://example.org/curriculum-workforce/assessment/developer/delivery/1/web-intro> a kg:Assessment ;
+    rdfs:label "Set up testing and release pipelines" ;
+    kg:course <https://example.org/curriculum-workforce/course/5> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/web-intro> ;
+    kg:limitation "Set up an automated test, build and deployment pipeline for a web project." ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/developer/delivery> ;
+    kg:status "related" ;
+    kg:supportedScope "Testing is a course topic. Automation and continuous delivery take further practice." ;
+    kg:task <https://example.org/curriculum-workforce/task/developer/delivery/1> .
+
+<https://example.org/curriculum-workforce/assessment/developer/fullstack/1/web-intro> a kg:Assessment ;
+    rdfs:label "Design a website implementation approach" ;
+    kg:course <https://example.org/curriculum-workforce/course/5> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/web-intro> ;
+    kg:limitation "Choose front-end and back-end technologies for a user requirement and outline the key interfaces." ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/developer/fullstack> ;
+    kg:status "related" ;
+    kg:supportedScope "The course covers web design and implementation. The excerpt does not describe a full-stack development process." ;
+    kg:task <https://example.org/curriculum-workforce/task/developer/fullstack/1> .
+
+<https://example.org/curriculum-workforce/assessment/developer/fullstack/1/web-tools> a kg:Assessment ;
+    rdfs:label "Design a website implementation approach" ;
+    kg:course <https://example.org/curriculum-workforce/course/4> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/web-tools> ;
+    kg:limitation "Choose front-end and back-end technologies for a user requirement and outline the key interfaces." ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/developer/fullstack> ;
+    kg:status "supported" ;
+    kg:supportedScope "The outline explicitly asks students to choose approaches and tools for building websites based on project requirements." ;
+    kg:task <https://example.org/curriculum-workforce/task/developer/fullstack/1> .
+
+<https://example.org/curriculum-workforce/assessment/developer/fullstack/2/web-standards> a kg:Assessment ;
+    rdfs:label "Develop and maintain software with the specified stack" ;
+    kg:course <https://example.org/curriculum-workforce/course/4> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/web-standards> ;
+    kg:limitation "Build a deployable application using a Python API and one of the listed front-end frameworks." ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/developer/fullstack> ;
+    kg:status "partial" ;
+    kg:supportedScope "The course covers web standards and JavaScript. Delivering with one of the specified frameworks takes further practice." ;
+    kg:task <https://example.org/curriculum-workforce/task/developer/fullstack/2> .
+
+<https://example.org/curriculum-workforce/assessment/developer/rag/1/graph-llm> a kg:Assessment ;
+    rdfs:label "Implement vector retrieval and context management" ;
+    kg:course <https://example.org/curriculum-workforce/course/6> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/graph-llm> ;
+    kg:limitation "Ingest documents, connect retrieval and citations, then test retrieval quality and answers with example queries." ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/developer/rag> ;
+    kg:status "related" ;
+    kg:supportedScope "The course covers graphs and large language models. Vector retrieval, retrieval testing and context management call for a separate project." ;
+    kg:task <https://example.org/curriculum-workforce/task/developer/rag/1> .
+
+<https://example.org/curriculum-workforce/assessment/digital/campaign/1/metrics> a kg:Assessment ;
+    rdfs:label "Assess campaigns using marketing metrics" ;
+    kg:course <https://example.org/curriculum-workforce/course/1> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/metrics> ;
+    kg:limitation "Choose marketing metrics and write a campaign performance review." ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/digital/campaign> ;
+    kg:status "supported" ;
+    kg:supportedScope "The course covers marketing metrics for assessing campaign performance." ;
+    kg:task <https://example.org/curriculum-workforce/task/digital/campaign/1> .
+
+<https://example.org/curriculum-workforce/assessment/digital/campaign/2/metrics> a kg:Assessment ;
+    rdfs:label "Make improvements and measure the results" ;
+    kg:course <https://example.org/curriculum-workforce/course/1> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/metrics> ;
+    kg:limitation "Run a small A/B test and record the effect of the change." ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/digital/campaign> ;
+    kg:status "partial" ;
+    kg:supportedScope "The metrics help identify what to improve. The outline does not show how changes or experiments are carried out." ;
+    kg:task <https://example.org/curriculum-workforce/task/digital/campaign/2> .
+
+<https://example.org/curriculum-workforce/assessment/digital/research/2/marketing-plan> a kg:Assessment ;
+    rdfs:label "Analyse data and interpret the results" ;
+    kg:course <https://example.org/curriculum-workforce/course/1> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/marketing-plan> ;
+    kg:limitation "Write a one-page brief from research data and propose one action." ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/digital/research> ;
+    kg:status "related" ;
+    kg:supportedScope "Interactive marketing strategy provides context. Analysing market research data takes further practice." ;
+    kg:task <https://example.org/curriculum-workforce/task/digital/research/2> .
+
+<https://example.org/curriculum-workforce/assessment/digital/research/2/mining> a kg:Assessment ;
+    rdfs:label "Analyse data and interpret the results" ;
+    kg:course <https://example.org/curriculum-workforce/course/3> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/mining> ;
+    kg:limitation "Write a one-page brief from research data and propose one action." ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/digital/research> ;
+    kg:status "supported" ;
+    kg:supportedScope "The course asks students to solve business problems with data, then explain and evaluate their methods." ;
+    kg:task <https://example.org/curriculum-workforce/task/digital/research/2> .
+
+<https://example.org/curriculum-workforce/assessment/digital/site-content/1/web-intro> a kg:Assessment ;
+    rdfs:label "Update and publish website content" ;
+    kg:course <https://example.org/curriculum-workforce/course/5> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/web-intro> ;
+    kg:limitation "Update a page in a CMS, check the preview and practise publishing it." ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/digital/site-content> ;
+    kg:status "related" ;
+    kg:supportedScope "The outline lists web design, implementation and testing. Updating content in a CMS still requires practice." ;
+    kg:task <https://example.org/curriculum-workforce/task/digital/site-content/1> .
+
+<https://example.org/curriculum-workforce/assessment/digital/site-content/1/web-tools> a kg:Assessment ;
+    rdfs:label "Update and publish website content" ;
+    kg:course <https://example.org/curriculum-workforce/course/4> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/web-tools> ;
+    kg:limitation "Update a page in a CMS, check the preview and practise publishing it." ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/digital/site-content> ;
+    kg:status "related" ;
+    kg:supportedScope "The course covers building websites and choosing tools. Day-to-day publishing calls for a separate workflow." ;
+    kg:task <https://example.org/curriculum-workforce/task/digital/site-content/1> .
+
+<https://example.org/curriculum-workforce/assessment/digital/social/1/media> a kg:Assessment ;
+    rdfs:label "Analyse and apply social media strategies" ;
+    kg:course <https://example.org/curriculum-workforce/course/2> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/media> ;
+    kg:limitation "Choose a platform and a business scenario, then write a content strategy and define its metrics." ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/digital/social> ;
+    kg:status "supported" ;
+    kg:supportedScope "The course asks students to analyse and apply social and mobile media strategies in a work setting." ;
+    kg:task <https://example.org/curriculum-workforce/task/digital/social/1> .
+
+<https://example.org/curriculum-workforce/assessment/digital/social/2/media> a kg:Assessment ;
+    rdfs:label "Run a brand account on a specific platform" ;
+    kg:course <https://example.org/curriculum-workforce/course/2> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/media> ;
+    kg:limitation "Run a real or practice account. Keep a content calendar, publish posts and review their performance." ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/digital/social> ;
+    kg:status "partial" ;
+    kg:supportedScope "The course covers social media strategy. Managing an account on a specific platform takes hands-on practice." ;
+    kg:task <https://example.org/curriculum-workforce/task/digital/social/2> .
+
+<https://example.org/curriculum-workforce/assessment/digital/tracking/1/metrics> a kg:Assessment ;
+    rdfs:label "Configure and monitor tracking" ;
+    kg:course <https://example.org/curriculum-workforce/course/1> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/metrics> ;
+    kg:limitation "Set up conversion events on a test page and check that the funnel records them correctly." ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/digital/tracking> ;
+    kg:status "partial" ;
+    kg:supportedScope "Marketing metrics help decide what to measure. Setting up and monitoring tracking events requires separate practice." ;
+    kg:task <https://example.org/curriculum-workforce/task/digital/tracking/1> .
+
+<https://example.org/curriculum-workforce/assessment/project/data-report/1/mining> a kg:Assessment ;
+    rdfs:label "Analyse business data" ;
+    kg:course <https://example.org/curriculum-workforce/course/3> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/mining> ;
+    kg:limitation "Use a business metric to frame a problem, break down the data and interpret the results." ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/project/data-report> ;
+    kg:status "supported" ;
+    kg:supportedScope "The course asks students to apply and explain analysis methods to solve business problems." ;
+    kg:task <https://example.org/curriculum-workforce/task/project/data-report/1> .
+
+<https://example.org/curriculum-workforce/assessment/project/data-report/1/ml-libraries> a kg:Assessment ;
+    rdfs:label "Analyse business data" ;
+    kg:course <https://example.org/curriculum-workforce/course/7> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/ml-libraries> ;
+    kg:limitation "Use a business metric to frame a problem, break down the data and interpret the results." ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/project/data-report> ;
+    kg:status "partial" ;
+    kg:supportedScope "The course offers practice with machine learning tools. Interpreting data and reporting findings still calls for a real business context." ;
+    kg:task <https://example.org/curriculum-workforce/task/project/data-report/1> .
+
+<https://example.org/curriculum-workforce/assessment/project/data-report/2/viz> a kg:Assessment ;
+    rdfs:label "Build business dashboards" ;
+    kg:course <https://example.org/curriculum-workforce/course/3> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/viz> ;
+    kg:limitation "Turn the analysis into an interactive dashboard and explain which decisions it supports." ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/project/data-report> ;
+    kg:status "partial" ;
+    kg:supportedScope "The course covers data visualisation. Building a full dashboard for decision-making takes further practice." ;
+    kg:task <https://example.org/curriculum-workforce/task/project/data-report/2> .
+
+<https://example.org/curriculum-workforce/assessment/project/gtm/1/web-tools> a kg:Assessment ;
+    rdfs:label "Choose a technical approach for a web application" ;
+    kg:course <https://example.org/curriculum-workforce/course/4> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/web-tools> ;
+    kg:limitation "Write up technical options and trade-offs for a business requirement." ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/project/gtm> ;
+    kg:status "supported" ;
+    kg:supportedScope "Website Engineering asks students to select approaches and tools based on project requirements." ;
+    kg:task <https://example.org/curriculum-workforce/task/project/gtm/1> .
+
+<https://example.org/curriculum-workforce/assessment/project/gtm/2/business-model> a kg:Assessment ;
+    rdfs:label "Plan a launch and growth programme" ;
+    kg:course <https://example.org/curriculum-workforce/course/2> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/business-model> ;
+    kg:limitation "Write a launch plan for a small product covering users, channels and success measures." ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/project/gtm> ;
+    kg:status "partial" ;
+    kg:supportedScope "Analysing revenue models can help test business assumptions. Executing a launch takes further practice." ;
+    kg:task <https://example.org/curriculum-workforce/task/project/gtm/2> .
+
+<https://example.org/curriculum-workforce/assessment/project/gtm/2/marketing-plan> a kg:Assessment ;
+    rdfs:label "Plan a launch and growth programme" ;
+    kg:course <https://example.org/curriculum-workforce/course/1> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/marketing-plan> ;
+    kg:limitation "Write a launch plan for a small product covering users, channels and success measures." ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/project/gtm> ;
+    kg:status "partial" ;
+    kg:supportedScope "Interactive marketing strategy helps with audience and channel choices. Delivering a go-to-market plan takes separate practice." ;
+    kg:task <https://example.org/curriculum-workforce/task/project/gtm/2> .
+
+<https://example.org/curriculum-workforce/assessment/project/partners/1/transform-teams> a kg:Assessment ;
+    rdfs:label "Plan collaboration and keep delivery on track" ;
+    kg:course <https://example.org/curriculum-workforce/course/8> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/transform-teams> ;
+    kg:limitation "Coordinate a cross-team project and document milestones, action items and risks." ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/project/partners> ;
+    kg:status "related" ;
+    kg:supportedScope "The teamwork outcome offers a starting point. Coordinating external partners and suppliers takes further practice." ;
+    kg:task <https://example.org/curriculum-workforce/task/project/partners/1> .
+
+<https://example.org/curriculum-workforce/assessment/project/powerbi/1/viz> a kg:Assessment ;
+    rdfs:label "Deliver reports in Power BI" ;
+    kg:course <https://example.org/curriculum-workforce/course/3> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/viz> ;
+    kg:limitation "Build a Power BI report with model relationships and interactive filters." ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/project/powerbi> ;
+    kg:status "partial" ;
+    kg:supportedScope "The course covers visualisation, and the excerpt does not show work in Power BI." ;
+    kg:task <https://example.org/curriculum-workforce/task/project/powerbi/1> .
+
+<https://example.org/curriculum-workforce/level/1> a kg:TaskLevel ;
+    rdfs:label "Awareness" ;
+    kg:action "Recognise the topic" ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/web-intro> ;
+    kg:level 1 .
+
+<https://example.org/curriculum-workforce/level/2> a kg:TaskLevel ;
+    rdfs:label "Understanding" ;
+    kg:action "Explain key elements" ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/marketing-plan> ;
+    kg:level 2 .
+
+<https://example.org/curriculum-workforce/level/3> a kg:TaskLevel ;
+    rdfs:label "Application" ;
+    kg:action "Apply a method" ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/media> ;
+    kg:level 3 .
+
+<https://example.org/curriculum-workforce/level/4> a kg:TaskLevel ;
+    rdfs:label "Analysis and evaluation" ;
+    kg:action "Evaluate strengths and limitations" ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/mining> ;
+    kg:level 4 .
+
+<https://example.org/curriculum-workforce/level/5> a kg:TaskLevel ;
+    rdfs:label "Design and creation" ;
+    kg:action "Design and model" ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/graph-design> ;
+    kg:level 5 .
+
+<https://example.org/curriculum-workforce/requirement/developer/agents> a kg:Requirement ;
+    rdfs:label "Build multi-agent workflows" ;
+    kg:part <https://example.org/curriculum-workforce/task/developer/agents/1> ;
+    kg:quote "Build AI workflows and multi-agent systems that perform autonomous actions;" ;
+    kg:role <https://example.org/curriculum-workforce/role/developer> .
+
+<https://example.org/curriculum-workforce/requirement/project/excel> a kg:Requirement ;
+    rdfs:label "Advanced Excel analysis" ;
+    kg:part <https://example.org/curriculum-workforce/task/project/excel/1> ;
+    kg:quote "Advanced proficiency in Microsoft Excel, including Pivot Tables, Power Query, dashboard development, and complex formulas." ;
+    kg:role <https://example.org/curriculum-workforce/role/project> .
+
+<https://example.org/curriculum-workforce/evidence/business-model> a kg:Evidence ;
+    rdfs:label "Learning outcome · CLO2" ;
+    kg:course <https://example.org/curriculum-workforce/course/2> ;
+    kg:level 5 ;
+    kg:sourceType "Learning outcome · CLO2" ;
+    kg:text "CLO2. Learn web business model analysis - how to map, create and analyze profitability" .
+
+<https://example.org/curriculum-workforce/evidence/graph-design> a kg:Evidence ;
+    rdfs:label "Learning outcome · CLO2" ;
+    kg:course <https://example.org/curriculum-workforce/course/6> ;
+    kg:level 5 ;
+    kg:sourceType "Learning outcome · CLO2" ;
+    kg:text "CLO2. Skills - design, model, analyse and evaluate knowledge graphs in different application domains and real-world scenarios." .
+
+<https://example.org/curriculum-workforce/evidence/graph-llm> a kg:Evidence ;
+    rdfs:label "Course description" ;
+    kg:course <https://example.org/curriculum-workforce/course/6> ;
+    kg:level 2 ;
+    kg:sourceType "Course description" ;
+    kg:text "graph querying, large language models in graphs, and graph conformance rules" .
+
+<https://example.org/curriculum-workforce/evidence/ml-libraries> a kg:Evidence ;
+    rdfs:label "Learning outcome · CLO3" ;
+    kg:course <https://example.org/curriculum-workforce/course/7> ;
+    kg:level 3 ;
+    kg:sourceType "Learning outcome · CLO3" ;
+    kg:text "Learn how to use the commonly available libraries, packages and tools for ML available" .
+
+<https://example.org/curriculum-workforce/evidence/transform-teams> a kg:Evidence ;
+    rdfs:label "Learning outcome · CLO5" ;
+    kg:course <https://example.org/curriculum-workforce/course/8> ;
+    kg:level 1 ;
+    kg:sourceType "Learning outcome · CLO5" ;
+    kg:text "CLO5. Be able to work in teams effectively" .
+
+<https://example.org/curriculum-workforce/evidence/web-standards> a kg:Evidence ;
+    rdfs:label "Weekly topic" ;
+    kg:course <https://example.org/curriculum-workforce/course/4> ;
+    kg:sourceType "Weekly topic" ;
+    kg:text "1. Enabling standards and technologies - part 1 (HTML, CSS, and JavaScript)" .
+
+<https://example.org/curriculum-workforce/requirement/developer/delivery> a kg:Requirement ;
+    rdfs:label "Automate testing and delivery" ;
+    kg:part <https://example.org/curriculum-workforce/task/developer/delivery/1> ;
+    kg:quote "Implement CI/CD pipelines, automated testing, and DevOps practices for reliable software delivery;" ;
+    kg:role <https://example.org/curriculum-workforce/role/developer> .
+
+<https://example.org/curriculum-workforce/requirement/developer/rag> a kg:Requirement ;
+    rdfs:label "Integrate a RAG system" ;
+    kg:part <https://example.org/curriculum-workforce/task/developer/rag/1> ;
+    kg:quote "Develop and integrate RAG (Retrieval-Augmented Generation) systems and AI pipelines, managing vector databases and context windows effectively;" ;
+    kg:role <https://example.org/curriculum-workforce/role/developer> .
+
+<https://example.org/curriculum-workforce/requirement/digital/tracking> a kg:Requirement ;
+    rdfs:label "Set up conversion tracking" ;
+    kg:part <https://example.org/curriculum-workforce/task/digital/tracking/1> ;
+    kg:quote "Manage social media (WeChat, Xiaohongshu, Douyin, Facebook, Instagram), set & monitor conversion tracking, and update the company website" ;
+    kg:role <https://example.org/curriculum-workforce/role/digital> .
+
+<https://example.org/curriculum-workforce/requirement/project/partners> a kg:Requirement ;
+    rdfs:label "Coordinate with project partners" ;
+    kg:part <https://example.org/curriculum-workforce/task/project/partners/1> ;
+    kg:quote "Coordinate programmes and account activities, including liaising with external partners, arranging meetings, and supporting vendor management processes." ;
+    kg:role <https://example.org/curriculum-workforce/role/project> .
+
+<https://example.org/curriculum-workforce/requirement/project/powerbi> a kg:Requirement ;
+    rdfs:label "Power BI visualisation" ;
+    kg:part <https://example.org/curriculum-workforce/task/project/powerbi/1> ;
+    kg:quote "Hands-on experience with Power BI for data visualization, reporting, and business insights generation, is a strong plus." ;
+    kg:role <https://example.org/curriculum-workforce/role/project> .
+
+<https://example.org/curriculum-workforce/task/developer/agents/1> a kg:Task ;
+    rdfs:label "Implement a workflow you can monitor and control" ;
+    kg:practice "Build a multi-step workflow with tool calls, logging and failure recovery." .
+
+<https://example.org/curriculum-workforce/task/digital/research/1> a kg:Task ;
+    rdfs:label "Collect market information" ;
+    kg:practice "Pick a product and gather comparable data on competitor pricing, positioning and sales channels." .
+
+<https://example.org/curriculum-workforce/task/project/excel/1> a kg:Task ;
+    rdfs:label "Use PivotTables and Power Query" ;
+    kg:practice "Clean several tables in Power Query and summarise them by month in a PivotTable." .
+
+<https://example.org/curriculum-workforce/course/7> a kg:Course ;
+    rdfs:label "Course 7" .
+
+<https://example.org/curriculum-workforce/course/8> a kg:Course ;
+    rdfs:label "Course 8" .
+
+<https://example.org/curriculum-workforce/evidence/viz> a kg:Evidence ;
+    rdfs:label "Weekly topic" ;
+    kg:course <https://example.org/curriculum-workforce/course/3> ;
+    kg:sourceType "Weekly topic" ;
+    kg:text "2. Exploring and Visualizing Data" .
+
+<https://example.org/curriculum-workforce/evidence/web-cloud> a kg:Evidence ;
+    rdfs:label "Learning outcome · CLO3" ;
+    kg:course <https://example.org/curriculum-workforce/course/4> ;
+    kg:level 4 ;
+    kg:sourceType "Learning outcome · CLO3" ;
+    kg:text "CLO3. Know how to simplify website implementations by using library frameworks and cloud services, and how to optimize the performance and popularity of websites." .
+
+<https://example.org/curriculum-workforce/requirement/developer/cloud> a kg:Requirement ;
+    rdfs:label "Deploy scalable applications" ;
+    kg:part <https://example.org/curriculum-workforce/task/developer/cloud/1>,
+        <https://example.org/curriculum-workforce/task/developer/cloud/2> ;
+    kg:quote "Experienced in deploying scalable apps on AWS, Azure, or GCP (Serverless, Containers/Docker), AI concepts, and DevOps practices (CI/CD, testing);" ;
+    kg:role <https://example.org/curriculum-workforce/role/developer> .
+
+<https://example.org/curriculum-workforce/requirement/digital/campaign> a kg:Requirement ;
+    rdfs:label "Evaluate and improve campaigns" ;
+    kg:part <https://example.org/curriculum-workforce/task/digital/campaign/1>,
+        <https://example.org/curriculum-workforce/task/digital/campaign/2> ;
+    kg:quote "Identify, evaluate, and take actions to improve campaigns' effectiveness" ;
+    kg:role <https://example.org/curriculum-workforce/role/digital> .
+
+<https://example.org/curriculum-workforce/requirement/digital/research> a kg:Requirement ;
+    rdfs:label "Market research and analysis" ;
+    kg:part <https://example.org/curriculum-workforce/task/digital/research/1>,
+        <https://example.org/curriculum-workforce/task/digital/research/2> ;
+    kg:quote "Conduct market research with analysis reports" ;
+    kg:role <https://example.org/curriculum-workforce/role/digital> .
+
+<https://example.org/curriculum-workforce/requirement/digital/site-content> a kg:Requirement ;
+    rdfs:label "Update the company website" ;
+    kg:part <https://example.org/curriculum-workforce/task/digital/site-content/1> ;
+    kg:quote "Manage social media (WeChat, Xiaohongshu, Douyin, Facebook, Instagram), set & monitor conversion tracking, and update the company website" ;
+    kg:role <https://example.org/curriculum-workforce/role/digital> .
+
+<https://example.org/curriculum-workforce/requirement/digital/social> a kg:Requirement ;
+    rdfs:label "Manage social media accounts" ;
+    kg:part <https://example.org/curriculum-workforce/task/digital/social/1>,
+        <https://example.org/curriculum-workforce/task/digital/social/2> ;
+    kg:quote "Manage social media (WeChat, Xiaohongshu, Douyin, Facebook, Instagram), set & monitor conversion tracking, and update the company website" ;
+    kg:role <https://example.org/curriculum-workforce/role/digital> .
+
+<https://example.org/curriculum-workforce/task/developer/cloud/1> a kg:Task ;
+    rdfs:label "Use cloud services to improve a web application" ;
+    kg:practice "Compare managed hosting and containers, then choose an architecture that can scale." .
+
+<https://example.org/curriculum-workforce/task/developer/cloud/2> a kg:Task ;
+    rdfs:label "Practise cloud deployment and maintenance" ;
+    kg:practice "Deploy to the specified cloud platform and document load, alerts and a rollback plan." .
+
+<https://example.org/curriculum-workforce/task/developer/delivery/1> a kg:Task ;
+    rdfs:label "Set up testing and release pipelines" ;
+    kg:practice "Set up an automated test, build and deployment pipeline for a web project." .
+
+<https://example.org/curriculum-workforce/task/developer/fullstack/2> a kg:Task ;
+    rdfs:label "Develop and maintain software with the specified stack" ;
+    kg:practice "Build a deployable application using a Python API and one of the listed front-end frameworks." .
+
+<https://example.org/curriculum-workforce/task/developer/rag/1> a kg:Task ;
+    rdfs:label "Implement vector retrieval and context management" ;
+    kg:practice "Ingest documents, connect retrieval and citations, then test retrieval quality and answers with example queries." .
+
+<https://example.org/curriculum-workforce/task/digital/campaign/1> a kg:Task ;
+    rdfs:label "Assess campaigns using marketing metrics" ;
+    kg:practice "Choose marketing metrics and write a campaign performance review." .
+
+<https://example.org/curriculum-workforce/task/digital/campaign/2> a kg:Task ;
+    rdfs:label "Make improvements and measure the results" ;
+    kg:practice "Run a small A/B test and record the effect of the change." .
+
+<https://example.org/curriculum-workforce/task/digital/social/1> a kg:Task ;
+    rdfs:label "Analyse and apply social media strategies" ;
+    kg:practice "Choose a platform and a business scenario, then write a content strategy and define its metrics." .
+
+<https://example.org/curriculum-workforce/task/digital/social/2> a kg:Task ;
+    rdfs:label "Run a brand account on a specific platform" ;
+    kg:practice "Run a real or practice account. Keep a content calendar, publish posts and review their performance." .
+
+<https://example.org/curriculum-workforce/task/digital/tracking/1> a kg:Task ;
+    rdfs:label "Configure and monitor tracking" ;
+    kg:practice "Set up conversion events on a test page and check that the funnel records them correctly." .
+
+<https://example.org/curriculum-workforce/task/project/data-report/2> a kg:Task ;
+    rdfs:label "Build business dashboards" ;
+    kg:practice "Turn the analysis into an interactive dashboard and explain which decisions it supports." .
+
+<https://example.org/curriculum-workforce/task/project/gtm/1> a kg:Task ;
+    rdfs:label "Choose a technical approach for a web application" ;
+    kg:practice "Write up technical options and trade-offs for a business requirement." .
+
+<https://example.org/curriculum-workforce/task/project/partners/1> a kg:Task ;
+    rdfs:label "Plan collaboration and keep delivery on track" ;
+    kg:practice "Coordinate a cross-team project and document milestones, action items and risks." .
+
+<https://example.org/curriculum-workforce/task/project/powerbi/1> a kg:Task ;
+    rdfs:label "Deliver reports in Power BI" ;
+    kg:practice "Build a Power BI report with model relationships and interactive filters." .
+
+<https://example.org/curriculum-workforce/course/6> a kg:Course ;
+    rdfs:label "Course 6" .
+
+<https://example.org/curriculum-workforce/evidence/marketing-plan> a kg:Evidence ;
+    rdfs:label "Learning outcome · CLO1" ;
+    kg:course <https://example.org/curriculum-workforce/course/1> ;
+    kg:level 2 ;
+    kg:sourceType "Learning outcome · CLO1" ;
+    kg:text "CLO1. Understand the key components of an interactive marketing strategy: identification, differentiation, interaction, and customization" .
+
+<https://example.org/curriculum-workforce/evidence/media> a kg:Evidence ;
+    rdfs:label "Learning outcome · CLO3" ;
+    kg:course <https://example.org/curriculum-workforce/course/2> ;
+    kg:level 3 ;
+    kg:sourceType "Learning outcome · CLO3" ;
+    kg:text "CLO3. Analyze and use social and mobile media strategies in light of their adaptability to specific workplace contexts" .
+
+<https://example.org/curriculum-workforce/evidence/metrics> a kg:Evidence ;
+    rdfs:label "Weekly topic" ;
+    kg:course <https://example.org/curriculum-workforce/course/1> ;
+    kg:sourceType "Weekly topic" ;
+    kg:text "3. Metrics for Interactive Marketing" .
+
+<https://example.org/curriculum-workforce/evidence/mining> a kg:Evidence ;
+    rdfs:label "Learning outcome · CLO3" ;
+    kg:course <https://example.org/curriculum-workforce/course/3> ;
+    kg:level 4 ;
+    kg:sourceType "Learning outcome · CLO3" ;
+    kg:text "CLO3. Apply and interpret data analytic approaches to solve business problems, and assess the strengths and weaknesses of these data analytic approaches" .
+
+<https://example.org/curriculum-workforce/evidence/web-tools> a kg:Evidence ;
+    rdfs:label "Learning outcome · CLO2" ;
+    kg:course <https://example.org/curriculum-workforce/course/4> ;
+    kg:level 5 ;
+    kg:sourceType "Learning outcome · CLO2" ;
+    kg:text "CLO2. Be able to identify appropriate approaches and tools for building websites based on project needs." .
+
+<https://example.org/curriculum-workforce/requirement/developer/fullstack> a kg:Requirement ;
+    rdfs:label "Build full-stack web applications" ;
+    kg:part <https://example.org/curriculum-workforce/task/developer/fullstack/1>,
+        <https://example.org/curriculum-workforce/task/developer/fullstack/2> ;
+    kg:quote "Design, develop, and maintain full-stack applications (backend in Python, frontend in React/Next.js/Vue.Js);" ;
+    kg:role <https://example.org/curriculum-workforce/role/developer> .
+
+<https://example.org/curriculum-workforce/requirement/project/data-report> a kg:Requirement ;
+    rdfs:label "Business analysis and dashboards" ;
+    kg:part <https://example.org/curriculum-workforce/task/project/data-report/1>,
+        <https://example.org/curriculum-workforce/task/project/data-report/2> ;
+    kg:quote "Analyze business data and prepare insightful reports, dashboards, and presentations to support strategic planning and decision-making." ;
+    kg:role <https://example.org/curriculum-workforce/role/project> .
+
+<https://example.org/curriculum-workforce/requirement/project/gtm> a kg:Requirement ;
+    rdfs:label "Product iteration and growth" ;
+    kg:part <https://example.org/curriculum-workforce/task/project/gtm/1>,
+        <https://example.org/curriculum-workforce/task/project/gtm/2> ;
+    kg:quote "Support the development and enhancement of business applications, while contributing to go-to-market (GTM) initiatives and business growth strategies." ;
+    kg:role <https://example.org/curriculum-workforce/role/project> .
+
+<https://example.org/curriculum-workforce/task/developer/fullstack/1> a kg:Task ;
+    rdfs:label "Design a website implementation approach" ;
+    kg:practice "Choose front-end and back-end technologies for a user requirement and outline the key interfaces." .
+
+<https://example.org/curriculum-workforce/task/digital/research/2> a kg:Task ;
+    rdfs:label "Analyse data and interpret the results" ;
+    kg:practice "Write a one-page brief from research data and propose one action." .
+
+<https://example.org/curriculum-workforce/task/digital/site-content/1> a kg:Task ;
+    rdfs:label "Update and publish website content" ;
+    kg:practice "Update a page in a CMS, check the preview and practise publishing it." .
+
+<https://example.org/curriculum-workforce/task/project/data-report/1> a kg:Task ;
+    rdfs:label "Analyse business data" ;
+    kg:practice "Use a business metric to frame a problem, break down the data and interpret the results." .
+
+<https://example.org/curriculum-workforce/task/project/gtm/2> a kg:Task ;
+    rdfs:label "Plan a launch and growth programme" ;
+    kg:practice "Write a launch plan for a small product covering users, channels and success measures." .
+
+<https://example.org/curriculum-workforce/course/5> a kg:Course ;
+    rdfs:label "Course 5" .
+
+<https://example.org/curriculum-workforce/evidence/web-intro> a kg:Evidence ;
+    rdfs:label "Weekly topic" ;
+    kg:course <https://example.org/curriculum-workforce/course/5> ;
+    kg:level 1 ;
+    kg:sourceType "Weekly topic" ;
+    kg:text "Web Design, Implementation and Testing" .
+
+<https://example.org/curriculum-workforce/course/2> a kg:Course ;
+    rdfs:label "Course 2" .
+
+<https://example.org/curriculum-workforce/role/developer> a kg:Role ;
+    rdfs:label "AI Full-Stack Developer" .
+
+<https://example.org/curriculum-workforce/role/digital> a kg:Role ;
+    rdfs:label "Digital Marketing Specialist" .
+
+<https://example.org/curriculum-workforce/role/project> a kg:Role ;
+    rdfs:label "Innovation and Technology Project Officer" .
+
+<https://example.org/curriculum-workforce/course/3> a kg:Course ;
+    rdfs:label "Course 3" .
+
+<https://example.org/curriculum-workforce/course/1> a kg:Course ;
+    rdfs:label "Course 1" .
+
+<https://example.org/curriculum-workforce/course/4> a kg:Course ;
+    rdfs:label "Course 4" .

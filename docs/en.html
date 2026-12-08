@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090c">
+  <meta name="description" content="Find courses for a role you have in mind, or explore roles based on the courses you have taken.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Which course? Which role? · Course–Role Graph">
+  <meta property="og:description" content="Compare course outlines with job requirements and see what to study or practise next.">
+  <link rel="canonical" href="https://xiongshark.github.io/evidence-aware-knowledge-graph/en.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://xiongshark.github.io/evidence-aware-knowledge-graph/">
+  <link rel="alternate" hreflang="en-AU" href="https://xiongshark.github.io/evidence-aware-knowledge-graph/en.html">
+  <meta property="og:url" content="https://xiongshark.github.io/evidence-aware-knowledge-graph/en.html">
+  <meta property="og:locale" content="en_AU">
+  <meta property="og:image" content="https://xiongshark.github.io/evidence-aware-knowledge-graph/share.en.png?v=460a2cbc4361">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Find courses for a target role or explore roles based on your studies.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Which course? Which role? · Course–Role Graph">
+  <meta name="twitter:description" content="Compare course outlines with job requirements and see what to study or practise next.">
+  <meta name="twitter:image" content="https://xiongshark.github.io/evidence-aware-knowledge-graph/share.en.png?v=460a2cbc4361">
+  <meta name="twitter:image:alt" content="Find courses for a target role or explore roles based on your studies.">
+  <title>Starlight Tide · Course–Role Graph</title>
+  <link rel="stylesheet" href="styles.css?v=a4cb8eab196a">
+  <script defer src="data/atlas.en.js?v=90054ea1ba75"></script>
+  <script defer src="sound.js?v=1b1cd4f3622d"></script>
+  <script defer src="tide.js?v=1b80acccc3b6"></script>
+  <script defer src="app.js?v=c6619cb7b6b5"></script>
+  <noscript><style>.requires-js { display: none !important; }</style></noscript>
+</head>
+<body data-scene="intro">
+  <header class="topbar">
+    <a class="brand" href="#match" data-route="match">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Course–Role Graph</span>
+    </a>
+    <nav aria-label="Main navigation" class="requires-js">
+      <a href="#match" data-route="match" aria-current="page">Explore</a>
+      <a href="#technical" data-route="technical">Technical</a>
+    </nav>
+    <div class="top-actions">
+      <a class="language-link" href="index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+      <a class="github-link" href="https://github.com/XiongShark/evidence-aware-knowledge-graph">GitHub</a>
+      <button class="sound-control requires-js" id="sound" type="button" aria-label="Music and sound effects" title="Turn sound on" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 17V5.5l11-2V15M9 8.5l11-2"/>
+          <ellipse cx="6" cy="17.5" rx="3" ry="2.3"/><ellipse cx="17" cy="15.5" rx="3" ry="2.3"/>
+          <path class="mute-slash" d="M3 3l18 18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="tide" aria-hidden="true">
+      <canvas id="tide-canvas"></canvas>
+    </div>
+    <div class="tide-light" aria-hidden="true"></div>
+    <canvas class="starlight" id="starlight" aria-hidden="true"></canvas>
+    <div class="arrival-light" id="arrival-light" aria-hidden="true"></div>
+    <section class="scene intro" id="scene-intro" aria-labelledby="intro-title">
+      <h1 id="intro-title" class="sr-only" tabindex="-1">Which course? Which role?</h1>
+      <div class="intents requires-js">
+        <button type="button" class="intent intent-courses" data-route="story-course" data-shared="intent" data-tone="warm">
+          <span class="intent-flare" aria-hidden="true"></span>
+          <span class="intent-label">Which course<span>?</span></span>
+          <span class="intent-caption">I have a role in mind. What should I study?</span>
+        </button>
+        <button type="button" class="intent intent-roles" data-route="story-role" data-shared="intent" data-tone="cool">
+          <span class="intent-flare" aria-hidden="true"></span>
+          <span class="intent-label">Which role<span>?</span></span>
+          <span class="intent-caption">I’ve taken these courses. What roles could I explore?</span>
+        </button>
+      </div>
+      <noscript><p class="no-script">E-marketing covers metrics for assessing campaign performance. A digital marketing specialist also needs to make improvements and measure the results.</p></noscript>
+    </section>
+
+    <section class="scene story" id="scene-story" aria-labelledby="story-title" hidden>
+      <div class="scene-heading">
+        <h1 id="story-title" tabindex="-1"></h1>
+        <a class="plain-link" href="#match" data-route="match">Start over</a>
+      </div>
+
+      <div class="story-frame" id="story-frame">
+        <svg class="story-lines" id="story-lines" aria-hidden="true" focusable="false">
+          <path pathLength="1"></path>
+          <path pathLength="1"></path>
+        </svg>
+        <div class="story-node">
+          <i class="story-star" id="story-source-spark" aria-hidden="true"></i>
+          <div class="story-copy" id="story-source"></div>
+        </div>
+        <div class="story-node" aria-hidden="true">
+          <i class="story-star" aria-hidden="true"></i>
+          <div class="story-copy" id="story-entity"></div>
+        </div>
+        <div class="story-node" aria-hidden="true">
+          <i class="story-star" aria-hidden="true"></i>
+          <div class="story-copy" id="story-target"></div>
+        </div>
+      </div>
+      <p class="story-summary" id="story-summary" aria-hidden="true"></p>
+
+      <div class="story-footer">
+        <nav class="story-steps" id="story-steps" aria-label="Story progress">
+          <button type="button">Source</button>
+          <button type="button">Extract</button>
+          <button type="button">Link</button>
+          <button type="button">Result</button>
+        </nav>
+        <div class="story-actions">
+          <button class="plain-link" id="story-toggle" type="button">Pause</button>
+          <a class="button action" id="story-continue" href="#match-role" data-route="match-role">Skip to matches</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene match" id="scene-match" aria-labelledby="match-title" hidden>
+      <div class="scene-heading">
+        <h1 id="match-title" tabindex="-1"></h1>
+        <a class="plain-link" href="#match" data-route="match">Start over</a>
+      </div>
+      <div class="pairing" id="pairing">
+        <svg class="connections" id="connections" aria-hidden="true" focusable="false"></svg>
+        <div class="orbit-lane">
+          <h2 id="source-title"></h2>
+          <div class="deck">
+            <div class="deck-track" id="source-list" role="group" aria-labelledby="source-title"></div>
+          </div>
+        </div>
+        <div class="orbit-lane">
+          <div class="orbit-heading">
+            <h2 id="target-title"></h2>
+            <details class="score-guide"><summary aria-label="How requirement coverage is calculated">Coverage</summary>
+              <p>The percentage is the share of requirements on this page with direct support in the course material. Each requirement is counted once.</p>
+            </details>
+          </div>
+          <div class="deck">
+            <div class="deck-track" id="target-list" role="group" aria-labelledby="target-title"></div>
+          </div>
+        </div>
+      </div>
+      <div class="match-footer">
+        <button class="button action" id="enter-scanner" type="button">View matches</button>
+        <p id="match-note" role="status"></p>
+      </div>
+    </section>
+
+    <section class="scene scanner" id="scene-scanner" aria-labelledby="scanner-title" hidden>
+      <div class="scene-heading">
+        <h1 id="scanner-title" tabindex="-1"></h1>
+        <a class="plain-link" id="back-to-pair" href="#match-course" data-route="match-course">Back to cards</a>
+      </div>
+      <div class="scan-grid">
+        <aside class="inventory" aria-labelledby="inventory-title">
+          <div id="course-recommendations" hidden>
+            <h2>Recommended courses</h2>
+            <div id="course-ranking" class="ranking"></div>
+          </div>
+          <div class="inventory-heading">
+            <h2 id="inventory-title">Selected courses <span id="selected-count"></span></h2>
+            <button class="plain-link" id="clear" type="button">Clear</button>
+          </div>
+          <div id="course-tray" class="course-tray"></div>
+          <button class="button quiet library-launch" id="open-scan-library" type="button">Add courses</button>
+        </aside>
+
+        <div class="scan-results">
+          <div id="role-recommendations">
+            <h2>Roles to explore</h2>
+            <div id="role-ranking" class="ranking"></div>
+          </div>
+          <p class="scan-empty" id="scan-empty" hidden></p>
+          <div id="result-detail" class="result-detail" hidden>
+            <div class="scan-role" id="scan-role">
+              <div><p class="kicker" id="comparison-caption"></p><h2 id="role-name"></h2><p id="role-description"></p></div>
+              <div class="scan-score">
+                <strong id="coverage-percent">0%</strong>
+                <details class="score-guide"><summary aria-label="How requirement coverage is calculated">Coverage</summary>
+                  <p>Coverage counts requirements with direct support in the selected courses. Open the details to see partial or related evidence.</p>
+                </details>
+                <div class="coverage-rail" aria-hidden="true"><i id="coverage-meter"></i></div>
+              </div>
+            </div>
+            <div class="requirements-head">
+              <h2>Job requirements</h2>
+              <button type="button" class="button quiet" id="gap-filter" aria-pressed="false">Show gaps</button>
+            </div>
+            <div id="requirements" class="requirements"></div>
+            <p class="scan-empty" id="no-gaps" hidden>The selected courses cover all the requirements shown here.</p>
+          </div>
+          <p class="sr-only" id="scan-status" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene depth" id="scene-depth" aria-labelledby="depth-title" hidden>
+      <div class="scene-heading">
+        <h1 id="depth-title" tabindex="-1">How are course levels assigned?</h1>
+        <a class="plain-link" href="#scanner" data-route="scanner" id="back-from-depth">Back to matches</a>
+      </div>
+      <div class="depth-panel" id="depth-panel">
+        <div class="depth-display" aria-hidden="true">
+          <div class="depth-rings"></div>
+          <span id="depth-index">L3</span>
+        </div>
+        <div class="depth-quote">
+          <p class="kicker" id="level-action"></p>
+          <h2 id="level-title"></h2>
+          <p id="level-source"></p>
+          <div id="level-quote"></div>
+          <p class="depth-reason" id="level-reason"></p>
+        </div>
+      </div>
+      <div class="depth-controls">
+        <label class="sr-only" for="level">Course level</label>
+        <input type="range" id="level" min="1" max="5" step="1" value="3">
+        <div class="ticks" id="ticks" aria-label="Course level"></div>
+        <p class="muted">Each level is based on the course excerpt shown here.</p>
+      </div>
+    </section>
+
+    <section class="scene technical" id="scene-technical" aria-labelledby="tech-title" hidden>
+      <div class="scene-heading">
+        <div><span class="kicker">Technical</span><h1 id="tech-title" tabindex="-1">How does the graph work?</h1></div>
+        <div class="tech-links">
+          <a class="button quiet" href="data/graph.en.ttl" download="course-to-role.ttl">Download RDF</a>
+        </div>
+      </div>
+      <div class="stats" aria-label="Full project scope">
+        <div><strong>33</strong> <span>courses</span></div>
+        <div><strong>100</strong> <span>job listings</span></div>
+        <p>Course evidence linked to individual job requirements<br><span>RDF · OWL · SKOS</span></p>
+      </div>
+      <div class="terminal">
+        <div class="terminal-bar">
+          <div class="query-controls" aria-label="Example queries">
+            <button type="button" data-query="gaps">Skills gaps</button>
+            <button type="button" data-query="evidence">Source excerpts</button>
+            <button type="button" data-query="shacl">SHACL</button>
+          </div>
+          <button type="button" class="button action run" id="run">Run</button>
+        </div>
+        <div class="terminal-bar terminal-views">
+          <span id="terminal-status" role="status"></span>
+          <div class="query-controls" aria-label="Output format" id="formats">
+            <button data-format="code" type="button">Code</button>
+            <button data-format="table" type="button">Table</button>
+            <button data-format="json" type="button">JSON</button>
+          </div>
+        </div>
+        <div class="terminal-content" id="terminal-content" tabindex="0" aria-label="Query code or results"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="library" class="drawer" aria-labelledby="library-title">
+    <div class="drawer-head">
+      <div><h2 id="library-title">Course library</h2><p id="library-hint"></p></div>
+      <form method="dialog"><button class="close" type="submit" aria-label="Close course library" autofocus>×</button></form>
+    </div>
+    <div class="drawer-content library-list" id="library-list"></div>
+    <div class="drawer-footer">
+      <p id="library-status" role="status"></p>
+      <form method="dialog"><button class="button action" id="library-done" type="submit">Done</button></form>
+    </div>
+  </dialog>
+  <dialog id="evidence" class="drawer evidence" aria-labelledby="evidence-title">
+    <div class="drawer-head">
+      <div><p id="evidence-role" class="kicker"></p><h2 id="evidence-title"></h2></div>
+      <form method="dialog"><button class="close" type="submit" aria-label="Close evidence" autofocus>×</button></form>
+    </div>
+    <div class="drawer-content" id="evidence-content"></div>
+  </dialog>
+</body>
+</html>

@@ -53,8 +53,8 @@ h1[tabindex="-1"]:focus { outline: none; }
 .topbar nav a:hover { color: var(--paper); background: #d4e0ff10; }
 .topbar nav a[aria-current] { color: #f6e2b2; background: #ead3a41a; font-weight: 690; }
 .top-actions { display: flex; align-items: center; gap: clamp(8px, 1.5vw, 18px); justify-self: end; }
-.github-link { color: var(--soft); font-size: .87rem; padding-block: 8px; }
-.github-link:hover, .sound-control:hover { color: var(--paper); }
+.github-link, .language-link { color: var(--soft); font-size: .87rem; padding-block: 8px; white-space: nowrap; }
+.github-link:hover, .language-link:hover, .sound-control:hover { color: var(--paper); }
 .sound-control {
   display: grid; place-items: center; width: 42px; height: 42px; background: none;
   border: 1px solid transparent; border-radius: 50%; color: var(--accent);
@@ -404,6 +404,10 @@ body[data-scene="intro"] .stage[data-lit] .tide-light { opacity: 1; }
   letter-spacing: -.085em; text-shadow: 0 0 34px var(--halo);
   transition: transform .54s var(--curve), text-shadow .5s;
 }
+html[lang="en-AU"] .intent-label {
+  font-size: clamp(2rem, 6.05vw, 6.1rem);
+  letter-spacing: -.055em;
+}
 .intent-label > span {
   display: inline-block; color: var(--flare); transform-origin: 50% 75%;
   transition: transform .5s var(--curve), text-shadow .35s;
@@ -650,11 +654,12 @@ body[data-scene="intro"] .stage[data-lit] .tide-light { opacity: 1; }
   .topbar nav { grid-column: auto; order: initial; }
   .topbar nav a { min-width: 36px; }
   .top-actions { gap: 4px; }
-  .top-actions .github-link { font-size: .78rem; }
+  .top-actions .github-link, .top-actions .language-link { font-size: .78rem; padding-inline: 4px; }
   .top-actions .sound-control { width: 34px; height: 40px; padding: 0; }
   .intents { gap: 12px; }
   .intent { min-height: clamp(176px, 37vh, 310px); }
   .intent-label { font-size: clamp(2.7rem, 11.2vw, 5rem); }
+  html[lang="en-AU"] .intent-label { font-size: clamp(1.35rem, 6.75vw, 2.8rem); }
   .intent-caption { font-size: .86rem; inset-inline: 2px; text-wrap: pretty; }
   .match { --deck-height: 132px; --card-height: 103px; --lane-gap: clamp(11px, 3.8dvh, 27px); }
   .match .scene-heading h1, .story .scene-heading h1 { font-size: clamp(1.65rem, 6.4vw, 2.35rem); }
@@ -695,6 +700,11 @@ body[data-scene="intro"] .stage[data-lit] .tide-light { opacity: 1; }
   .scan-score { min-width: 64px; }
   .evidence .quote h4 { font-size: .87rem; }
   .evidence-gap p, .evidence-next p, .evidence-level p { font-size: .83rem; }
+}
+
+@media (max-width: 470px) {
+  html[lang="en-AU"] .topbar { grid-template-columns: 1fr auto; }
+  html[lang="en-AU"] .topbar nav { grid-column: 1 / -1; order: 3; }
 }
 @media (prefers-reduced-motion: reduce) {
   .intro .intent, .tide, body[data-scene="intro"] .tide { animation: none; }

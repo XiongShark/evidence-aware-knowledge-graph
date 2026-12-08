@@ -1,16 +1,21 @@
-"""Build the browser data, graph download and offline query results."""
+"""Build the bilingual pages, browser data, graph downloads and offline query results."""
 
 import argparse
 import json
+import re
+from hashlib import sha256
 from pathlib import Path
 
 from pyshacl import validate
 from rdflib import Graph, Literal, Namespace, RDF, RDFS, URIRef
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE.parent / "docs" / "data"
+DOCS = HERE.parent / "docs"
+OUT = DOCS / "data"
 KG = Namespace("https://example.org/curriculum-workforce/")
 STATUSES = {"covered": "supported", "partial": "partial", "related": "related"}
+HAN = re.compile(r"[\u3400-\u9fff]")
+ASSET_LINK = re.compile(r'(styles\.css|data/atlas(?:\.en)?\.js|sound\.js|tide\.js|app\.js|share(?:\.en)?\.png)(?:\?v=[a-f0-9]+)?(?=")')
 
 
 def record(graph, subject, kind, label, **fields):
@@ -106,21 +111,74 @@ def compile_terminal(graph, expected_gaps, expected_paths):
     return examples
 
 
+def translate_sample(value, translations):
+    if isinstance(value, dict):
+        return {key: translate_sample(item, translations) for key, item in value.items()}
+    if isinstance(value, list):
+        return [translate_sample(item, translations) for item in value]
+    if isinstance(value, str) and HAN.search(value):
+        return translations[value]
+    return value
+
+
+def translate_page(page, translations):
+    phrases = sorted(translations, key=len, reverse=True)
+    matcher = re.compile("|".join(re.escape(phrase) for phrase in phrases))
+    page = matcher.sub(lambda match: translations[match.group()], page)
+    if HAN.search(page):
+        raise ValueError(f"Missing English page text: {HAN.search(page).group()}")
+    return (page.replace('<html lang="zh-CN">', '<html lang="en-AU">')
+            .replace('property="og:locale" content="zh_CN"', 'property="og:locale" content="en_AU"')
+            .replace('rel="canonical" href="https://xiongshark.github.io/evidence-aware-knowledge-graph/"',
+                     'rel="canonical" href="https://xiongshark.github.io/evidence-aware-knowledge-graph/en.html"')
+            .replace('property="og:url" content="https://xiongshark.github.io/evidence-aware-knowledge-graph/"',
+                     'property="og:url" content="https://xiongshark.github.io/evidence-aware-knowledge-graph/en.html"')
+            .replace('href="en.html" lang="en-AU" hreflang="en-AU">English',
+                     'href="index.html" lang="zh-CN" hreflang="zh-CN">中文')
+            .replace("data/atlas.js", "data/atlas.en.js")
+            .replace("data/graph.ttl", "data/graph.en.ttl")
+            .replace("/share.png", "/share.en.png"))
+
+
+def version_assets(page, scripts):
+    def version(match):
+        path = match[1]
+        payload = scripts[path].encode() if path in scripts else (DOCS / path).read_bytes()
+        return f"{path}?v={sha256(payload).hexdigest()[:12]}"
+    return ASSET_LINK.sub(version, page)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     sample = json.loads((HERE / "sample.json").read_text())
-    graph, expected_gaps, expected_paths = make_graph(sample)
-    sample["terminal"] = compile_terminal(graph, expected_gaps, expected_paths)
-    script = "globalThis.courseAtlas = " + json.dumps(sample, ensure_ascii=False, indent=2) + ";\n"
-    if args.check:
-        assert (OUT / "atlas.js").read_text() == script
-        assert Graph().parse(OUT / "graph.ttl", format="turtle").isomorphic(graph)
-    else:
-        (OUT / "atlas.js").write_text(script)
-        (OUT / "graph.ttl").write_text(graph.serialize(format="turtle").rstrip() + "\n")
-    print(f"Validated {expected_paths} supported evidence paths, {len(expected_gaps)} gaps and SHACL failure cases.")
+    translations = json.loads((HERE / "en.json").read_text())
+    english = translate_sample(sample, translations["sample"])
+    scripts = {}
+    for suffix, locale_sample in (("", sample), (".en", english)):
+        graph, expected_gaps, expected_paths = make_graph(locale_sample)
+        locale_sample["terminal"] = compile_terminal(graph, expected_gaps, expected_paths)
+        script = "globalThis.courseAtlas = " + json.dumps(locale_sample, ensure_ascii=False, indent=2) + ";\n"
+        scripts[f"data/atlas{suffix}.js"] = script
+        atlas_file = OUT / f"atlas{suffix}.js"
+        graph_file = OUT / f"graph{suffix}.ttl"
+        if args.check:
+            assert atlas_file.read_text() == script, atlas_file.name
+            assert Graph().parse(graph_file, format="turtle").isomorphic(graph), graph_file.name
+        else:
+            atlas_file.write_text(script)
+            graph_file.write_text(graph.serialize(format="turtle").rstrip() + "\n")
+        print(f"{suffix or '.zh'}: validated {expected_paths} evidence paths, {len(expected_gaps)} gaps and SHACL failure cases.")
+
+    source_page = (DOCS / "index.html").read_text()
+    for filename, page in (("index.html", source_page), ("en.html", translate_page(source_page, translations["page"]))):
+        target = DOCS / filename
+        markup = version_assets(page, scripts)
+        if args.check:
+            assert target.read_text() == markup, target.name
+        elif not target.exists() or target.read_text() != markup:
+            target.write_text(markup)
 
 
 if __name__ == "__main__":

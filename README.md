@@ -1,6 +1,6 @@
 # 选课？选岗？ · 课岗图谱
 
-[在线体验](https://xiongshark.github.io/evidence-aware-knowledge-graph/) · [下载示例图谱](docs/data/graph.ttl)
+[中文演示](https://xiongshark.github.io/evidence-aware-knowledge-graph/) · [English demo](https://xiongshark.github.io/evidence-aware-knowledge-graph/en.html) · [下载示例图谱](docs/data/graph.ttl)
 
 有了目标岗位，该先选哪门课？学过几门课，可以尝试哪些岗位？我们用知识图谱把课程大纲和招聘要求逐项对照，记录每条判断的原文和适用范围。
 
@@ -35,7 +35,7 @@
 
 ## 在本地运行
 
-直接打开 `docs/index.html` 可以离线体验。修改 `demo/sample.json` 后，运行以下命令重新生成网页数据和 Turtle，并核对查询和校验结果。下载的图谱使用示例课程编号。
+直接打开 `docs/index.html` 或 `docs/en.html` 可以离线体验。课程和岗位样例存于 `demo/sample.json`，英文译文存于 `demo/en.json`。修改后，运行以下命令重新生成两种语言的网页数据和 Turtle，并核对查询和校验结果。下载的图谱使用示例课程编号。
 
 ```sh
 python3 -m venv .venv
