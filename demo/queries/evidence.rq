@@ -1,13 +1,11 @@
 PREFIX kg: <https://example.org/curriculum-workforce/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-SELECT ?course ?assessment ?requirement ?status ?source ?evidence ?limitation
-WHERE {
-  ?record a kg:Assessment ;
-          rdfs:label ?assessment ;
-          kg:course/rdfs:label ?course ;
-          kg:requirement/rdfs:label ?requirement ;
-          kg:status ?status ;
-          kg:evidence [ kg:sourceType ?source ; kg:text ?evidence ] ;
-          kg:limitation ?limitation .
+
+SELECT ?course ?task ?outline ?jd WHERE {
+  ?assessment kg:status "supported" ;
+              kg:course/rdfs:label ?course ;
+              kg:task/rdfs:label ?task ;
+              kg:evidence/kg:text ?outline ;
+              kg:requirement/kg:quote ?jd .
 }
-ORDER BY ?course ?assessment
+ORDER BY ?course ?task

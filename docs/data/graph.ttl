@@ -1,140 +1,585 @@
 @prefix kg: <https://example.org/curriculum-workforce/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-kg:a1 a kg:Assessment ;
-    rdfs:label "评估营销效果" ;
-    kg:course kg:c1 ;
-    kg:evidence <https://example.org/curriculum-workforce/evidence/a1> ;
-    kg:limitation "真实投放中的预算决策、执行优化和监测结果，还需要项目或实务证据。" ;
-    kg:relatedLevel <https://example.org/curriculum-workforce/level/3> ;
-    kg:requirement kg:r1 ;
+<https://example.org/curriculum-workforce/assessment/developer/cloud/1/web-cloud> a kg:Assessment ;
+    rdfs:label "用云服务改进 Web 实现" ;
+    kg:course <https://example.org/curriculum-workforce/course/4> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/web-cloud> ;
+    kg:limitation "比较托管与容器方案，选定可扩容的架构。" ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/developer/cloud> ;
     kg:status "supported" ;
-    kg:supportedScope "课程要求用给定方法计算指标，并据此填写一份有明确范围的营销效果报告。" .
+    kg:supportedScope "课程提出用云服务简化网站实现，讨论网站性能优化。" ;
+    kg:task <https://example.org/curriculum-workforce/task/developer/cloud/1> .
 
-kg:a2 a kg:Assessment ;
-    rdfs:label "优化营销活动" ;
-    kg:course kg:c1 ;
-    kg:evidence <https://example.org/curriculum-workforce/evidence/a2> ;
-    kg:limitation "仍需证明能选定优化方案、执行干预并跟踪效果。" ;
-    kg:relatedLevel <https://example.org/curriculum-workforce/level/2> ;
-    kg:requirement kg:r1 ;
+<https://example.org/curriculum-workforce/assessment/developer/cloud/2/web-cloud> a kg:Assessment ;
+    rdfs:label "实践云端部署与维护" ;
+    kg:course <https://example.org/curriculum-workforce/course/4> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/web-cloud> ;
+    kg:limitation "部署到指定云平台，记录负载、告警和回滚方案。" ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/developer/cloud> ;
     kg:status "partial" ;
-    kg:supportedScope "能为发现活动问题提供指标解读基础。" .
+    kg:supportedScope "课程提到云服务与优化，具体平台部署仍需项目记录。" ;
+    kg:task <https://example.org/curriculum-workforce/task/developer/cloud/2> .
 
-kg:a3 a kg:Assessment ;
-    rdfs:label "分析渠道策略" ;
-    kg:course kg:c2 ;
-    kg:evidence <https://example.org/curriculum-workforce/evidence/a3> ;
-    kg:limitation "仍需结合真实账号、品牌约束和业务目标制定策略。" ;
-    kg:relatedLevel <https://example.org/curriculum-workforce/level/4> ;
-    kg:requirement kg:r2 ;
-    kg:status "partial" ;
-    kg:supportedScope "课程材料支持分析受众和渠道的适配性。" .
-
-kg:a4 a kg:Assessment ;
-    rdfs:label "负责日常运营" ;
-    kg:course kg:c2 ;
-    kg:evidence <https://example.org/curriculum-workforce/evidence/a4> ;
-    kg:limitation "实际发布、用户互动和持续运营经验需要另外核验。" ;
-    kg:requirement kg:r2 ;
-    kg:status "partial" ;
-    kg:supportedScope "课程内容可以帮助理解发布计划中的常见决策。" .
-
-kg:a5 a kg:Assessment ;
-    rdfs:label "更新生产网站" ;
-    kg:course kg:c3 ;
-    kg:evidence <https://example.org/curriculum-workforce/evidence/a5> ;
-    kg:limitation "课程材料尚无生产网站编辑、审批流转或上线操作的直接证据。" ;
-    kg:relatedLevel <https://example.org/curriculum-workforce/level/1> ;
-    kg:requirement kg:r3 ;
+<https://example.org/curriculum-workforce/assessment/developer/delivery/1/web-intro> a kg:Assessment ;
+    rdfs:label "配置测试与发布流程" ;
+    kg:course <https://example.org/curriculum-workforce/course/5> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/web-intro> ;
+    kg:limitation "给 Web 项目配置一条自动测试、构建和部署流程。" ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/developer/delivery> ;
     kg:status "related" ;
-    kg:supportedScope "提供阅读和理解网页的背景知识。" .
+    kg:supportedScope "课程主题包含测试，尚需练习自动化与持续交付。" ;
+    kg:task <https://example.org/curriculum-workforce/task/developer/delivery/1> .
 
-<https://example.org/curriculum-workforce/level/5> a kg:LevelObservation ;
-    kg:action "设计一套实验方案" ;
+<https://example.org/curriculum-workforce/assessment/developer/fullstack/1/web-intro> a kg:Assessment ;
+    rdfs:label "设计网站实现方案" ;
+    kg:course <https://example.org/curriculum-workforce/course/5> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/web-intro> ;
+    kg:limitation "为一项用户需求选前后端技术方案，写出关键接口。" ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/developer/fullstack> ;
+    kg:status "related" ;
+    kg:supportedScope "网页设计与实现是课程主题，未写明全栈开发过程。" ;
+    kg:task <https://example.org/curriculum-workforce/task/developer/fullstack/1> .
+
+<https://example.org/curriculum-workforce/assessment/developer/fullstack/1/web-tools> a kg:Assessment ;
+    rdfs:label "设计网站实现方案" ;
+    kg:course <https://example.org/curriculum-workforce/course/4> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/web-tools> ;
+    kg:limitation "为一项用户需求选前后端技术方案，写出关键接口。" ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/developer/fullstack> ;
+    kg:status "supported" ;
+    kg:supportedScope "课程明确要求按项目需求选择建站办法与工具。" ;
+    kg:task <https://example.org/curriculum-workforce/task/developer/fullstack/1> .
+
+<https://example.org/curriculum-workforce/assessment/developer/fullstack/2/web-standards> a kg:Assessment ;
+    rdfs:label "用指定技术栈开发与维护" ;
+    kg:course <https://example.org/curriculum-workforce/course/4> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/web-standards> ;
+    kg:limitation "用 Python API 加一个指定前端框架做可部署的应用。" ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/developer/fullstack> ;
+    kg:status "partial" ;
+    kg:supportedScope "课程主题包括 Web 标准和 JavaScript，仍需在指定框架上交付。" ;
+    kg:task <https://example.org/curriculum-workforce/task/developer/fullstack/2> .
+
+<https://example.org/curriculum-workforce/assessment/developer/rag/1/graph-llm> a kg:Assessment ;
+    rdfs:label "实现向量检索与上下文管理" ;
+    kg:course <https://example.org/curriculum-workforce/course/6> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/graph-llm> ;
+    kg:limitation "把文档入库，接入检索和引用，给召回与回答设定测试样例。" ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/developer/rag> ;
+    kg:status "related" ;
+    kg:supportedScope "课程涉及图谱与大模型。向量检索、召回测试和上下文管理需要另做项目。" ;
+    kg:task <https://example.org/curriculum-workforce/task/developer/rag/1> .
+
+<https://example.org/curriculum-workforce/assessment/digital/campaign/1/metrics> a kg:Assessment ;
+    rdfs:label "用营销指标评估活动" ;
+    kg:course <https://example.org/curriculum-workforce/course/1> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/metrics> ;
+    kg:limitation "练习选择营销指标，并写一份活动效果评估。" ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/digital/campaign> ;
+    kg:status "supported" ;
+    kg:supportedScope "课程覆盖用于评估活动表现的营销指标。" ;
+    kg:task <https://example.org/curriculum-workforce/task/digital/campaign/1> .
+
+<https://example.org/curriculum-workforce/assessment/digital/campaign/2/metrics> a kg:Assessment ;
+    rdfs:label "实施优化并验证结果" ;
+    kg:course <https://example.org/curriculum-workforce/course/1> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/metrics> ;
+    kg:limitation "做一次小型 A/B 测试，记录调整前后的效果。" ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/digital/campaign> ;
+    kg:status "partial" ;
+    kg:supportedScope "指标能帮助判断优化方向，课程原文未展示实验或调整的实施。" ;
+    kg:task <https://example.org/curriculum-workforce/task/digital/campaign/2> .
+
+<https://example.org/curriculum-workforce/assessment/digital/research/2/marketing-plan> a kg:Assessment ;
+    rdfs:label "分析数据并解释结果" ;
+    kg:course <https://example.org/curriculum-workforce/course/1> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/marketing-plan> ;
+    kg:limitation "用调研数据写一页分析简报，给出一条可执行建议。" ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/digital/research> ;
+    kg:status "related" ;
+    kg:supportedScope "互动营销策略给出业务背景，调研数据分析仍需另练。" ;
+    kg:task <https://example.org/curriculum-workforce/task/digital/research/2> .
+
+<https://example.org/curriculum-workforce/assessment/digital/research/2/mining> a kg:Assessment ;
+    rdfs:label "分析数据并解释结果" ;
+    kg:course <https://example.org/curriculum-workforce/course/3> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/mining> ;
+    kg:limitation "用调研数据写一页分析简报，给出一条可执行建议。" ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/digital/research> ;
+    kg:status "supported" ;
+    kg:supportedScope "课程要求用数据分析解决商业问题，并解释、评估分析方法。" ;
+    kg:task <https://example.org/curriculum-workforce/task/digital/research/2> .
+
+<https://example.org/curriculum-workforce/assessment/digital/site-content/1/web-intro> a kg:Assessment ;
+    rdfs:label "更新并发布网站内容" ;
+    kg:course <https://example.org/curriculum-workforce/course/5> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/web-intro> ;
+    kg:limitation "用 CMS 更新一页内容，检查预览并练习发布。" ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/digital/site-content> ;
+    kg:status "related" ;
+    kg:supportedScope "大纲列出网页设计、实现和测试，具体 CMS 更新还需动手。" ;
+    kg:task <https://example.org/curriculum-workforce/task/digital/site-content/1> .
+
+<https://example.org/curriculum-workforce/assessment/digital/site-content/1/web-tools> a kg:Assessment ;
+    rdfs:label "更新并发布网站内容" ;
+    kg:course <https://example.org/curriculum-workforce/course/4> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/web-tools> ;
+    kg:limitation "用 CMS 更新一页内容，检查预览并练习发布。" ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/digital/site-content> ;
+    kg:status "related" ;
+    kg:supportedScope "课程关注建站方法与工具选择，网站日常发布是另一项工作。" ;
+    kg:task <https://example.org/curriculum-workforce/task/digital/site-content/1> .
+
+<https://example.org/curriculum-workforce/assessment/digital/social/1/media> a kg:Assessment ;
+    rdfs:label "分析并应用社媒策略" ;
+    kg:course <https://example.org/curriculum-workforce/course/2> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/media> ;
+    kg:limitation "选一个平台和业务场景，写出内容策略与指标。" ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/digital/social> ;
+    kg:status "supported" ;
+    kg:supportedScope "课程要求按工作情境分析并应用社交与移动媒体策略。" ;
+    kg:task <https://example.org/curriculum-workforce/task/digital/social/1> .
+
+<https://example.org/curriculum-workforce/assessment/digital/social/2/media> a kg:Assessment ;
+    rdfs:label "实操品牌账号" ;
+    kg:course <https://example.org/curriculum-workforce/course/2> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/media> ;
+    kg:limitation "运营一个真实或练习账号，记录排期、发布与复盘。" ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/digital/social> ;
+    kg:status "partial" ;
+    kg:supportedScope "学过社媒策略，指定平台的持续账号运营仍需实操。" ;
+    kg:task <https://example.org/curriculum-workforce/task/digital/social/2> .
+
+<https://example.org/curriculum-workforce/assessment/digital/tracking/1/metrics> a kg:Assessment ;
+    rdfs:label "配置并监测追踪" ;
+    kg:course <https://example.org/curriculum-workforce/course/1> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/metrics> ;
+    kg:limitation "在测试页面配置转化事件，再检查漏斗是否正确记录。" ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/digital/tracking> ;
+    kg:status "partial" ;
+    kg:supportedScope "营销指标提供衡量思路，埋点配置与监测需要另做练习。" ;
+    kg:task <https://example.org/curriculum-workforce/task/digital/tracking/1> .
+
+<https://example.org/curriculum-workforce/assessment/project/data-report/1/mining> a kg:Assessment ;
+    rdfs:label "分析业务数据" ;
+    kg:course <https://example.org/curriculum-workforce/course/3> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/mining> ;
+    kg:limitation "用一个业务指标描述问题、拆解数据并解释结果。" ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/project/data-report> ;
+    kg:status "supported" ;
+    kg:supportedScope "课程要求应用并解释数据分析方法，解决商业问题。" ;
+    kg:task <https://example.org/curriculum-workforce/task/project/data-report/1> .
+
+<https://example.org/curriculum-workforce/assessment/project/data-report/1/ml-libraries> a kg:Assessment ;
+    rdfs:label "分析业务数据" ;
+    kg:course <https://example.org/curriculum-workforce/course/7> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/ml-libraries> ;
+    kg:limitation "用一个业务指标描述问题、拆解数据并解释结果。" ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/project/data-report> ;
+    kg:status "partial" ;
+    kg:supportedScope "可练习用机器学习工具处理商业问题。岗位要求的数据解读和报告仍需结合实际业务。" ;
+    kg:task <https://example.org/curriculum-workforce/task/project/data-report/1> .
+
+<https://example.org/curriculum-workforce/assessment/project/data-report/2/viz> a kg:Assessment ;
+    rdfs:label "制作业务看板" ;
+    kg:course <https://example.org/curriculum-workforce/course/3> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/viz> ;
+    kg:limitation "把分析结果做成交互看板，并写明看板支持的决策。" ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/project/data-report> ;
+    kg:status "partial" ;
+    kg:supportedScope "课程涉及数据可视化，完整的决策看板需要再练。" ;
+    kg:task <https://example.org/curriculum-workforce/task/project/data-report/2> .
+
+<https://example.org/curriculum-workforce/assessment/project/gtm/1/web-tools> a kg:Assessment ;
+    rdfs:label "为 Web 应用选技术方案" ;
+    kg:course <https://example.org/curriculum-workforce/course/4> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/web-tools> ;
+    kg:limitation "给一个业务需求写技术备选方案和取舍。" ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/project/gtm> ;
+    kg:status "supported" ;
+    kg:supportedScope "网站工程课程要求根据项目需求选择建站方案与工具。" ;
+    kg:task <https://example.org/curriculum-workforce/task/project/gtm/1> .
+
+<https://example.org/curriculum-workforce/assessment/project/gtm/2/business-model> a kg:Assessment ;
+    rdfs:label "制定上线与增长计划" ;
+    kg:course <https://example.org/curriculum-workforce/course/2> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/business-model> ;
+    kg:limitation "为小型产品写上线计划，列出目标用户、渠道和验证指标。" ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/project/gtm> ;
+    kg:status "partial" ;
+    kg:supportedScope "盈利模式分析可帮助验证商业假设，上市执行仍需练习。" ;
+    kg:task <https://example.org/curriculum-workforce/task/project/gtm/2> .
+
+<https://example.org/curriculum-workforce/assessment/project/gtm/2/marketing-plan> a kg:Assessment ;
+    rdfs:label "制定上线与增长计划" ;
+    kg:course <https://example.org/curriculum-workforce/course/1> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/marketing-plan> ;
+    kg:limitation "为小型产品写上线计划，列出目标用户、渠道和验证指标。" ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/project/gtm> ;
+    kg:status "partial" ;
+    kg:supportedScope "互动营销策略能帮助思考用户与触达，实际 GTM 仍需推进。" ;
+    kg:task <https://example.org/curriculum-workforce/task/project/gtm/2> .
+
+<https://example.org/curriculum-workforce/assessment/project/partners/1/transform-teams> a kg:Assessment ;
+    rdfs:label "安排协作并推进交付" ;
+    kg:course <https://example.org/curriculum-workforce/course/8> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/transform-teams> ;
+    kg:limitation "组织一次跨团队项目，记录里程碑、会议行动项和风险。" ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/project/partners> ;
+    kg:status "related" ;
+    kg:supportedScope "课程列出团队协作目标，可作为起点。外部合作方和供应商协调需要练习。" ;
+    kg:task <https://example.org/curriculum-workforce/task/project/partners/1> .
+
+<https://example.org/curriculum-workforce/assessment/project/powerbi/1/viz> a kg:Assessment ;
+    rdfs:label "在 Power BI 交付报表" ;
+    kg:course <https://example.org/curriculum-workforce/course/3> ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/viz> ;
+    kg:limitation "做一份 Power BI 报表，设置模型关系和可交互筛选。" ;
+    kg:requirement <https://example.org/curriculum-workforce/requirement/project/powerbi> ;
+    kg:status "partial" ;
+    kg:supportedScope "有可视化学习内容，课程片段未展示 Power BI 操作。" ;
+    kg:task <https://example.org/curriculum-workforce/task/project/powerbi/1> .
+
+<https://example.org/curriculum-workforce/level/1> a kg:TaskLevel ;
+    rdfs:label "了解" ;
+    kg:action "识别主题" ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/web-intro> ;
+    kg:level 1 .
+
+<https://example.org/curriculum-workforce/level/2> a kg:TaskLevel ;
+    rdfs:label "理解" ;
+    kg:action "理解要素" ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/marketing-plan> ;
+    kg:level 2 .
+
+<https://example.org/curriculum-workforce/level/3> a kg:TaskLevel ;
+    rdfs:label "应用" ;
+    kg:action "使用方法" ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/media> ;
+    kg:level 3 .
+
+<https://example.org/curriculum-workforce/level/4> a kg:TaskLevel ;
+    rdfs:label "分析与评价" ;
+    kg:action "评价优劣" ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/mining> ;
+    kg:level 4 .
+
+<https://example.org/curriculum-workforce/level/5> a kg:TaskLevel ;
+    rdfs:label "设计与创造" ;
+    kg:action "设计与建模" ;
+    kg:evidence <https://example.org/curriculum-workforce/evidence/graph-design> ;
+    kg:level 5 .
+
+<https://example.org/curriculum-workforce/requirement/developer/agents> a kg:Requirement ;
+    rdfs:label "构建多智能体工作流" ;
+    kg:part <https://example.org/curriculum-workforce/task/developer/agents/1> ;
+    kg:quote "Build AI workflows and multi-agent systems that perform autonomous actions;" ;
+    kg:role <https://example.org/curriculum-workforce/role/developer> .
+
+<https://example.org/curriculum-workforce/requirement/project/excel> a kg:Requirement ;
+    rdfs:label "Excel 高级分析" ;
+    kg:part <https://example.org/curriculum-workforce/task/project/excel/1> ;
+    kg:quote "Advanced proficiency in Microsoft Excel, including Pivot Tables, Power Query, dashboard development, and complex formulas." ;
+    kg:role <https://example.org/curriculum-workforce/role/project> .
+
+<https://example.org/curriculum-workforce/evidence/business-model> a kg:Evidence ;
+    rdfs:label "学习成果 · CLO2" ;
+    kg:course <https://example.org/curriculum-workforce/course/2> ;
     kg:level 5 ;
-    kg:reason "任务要求依据目标与约束定义并设计一套新方案。" ;
-    kg:source "综合项目" ;
-    kg:stage "设计与创造" ;
-    kg:text "为一个新产品设计营销实验，定义指标、对照组、预算与停止条件。" ;
-    kg:type "能力" .
+    kg:sourceType "学习成果 · CLO2" ;
+    kg:text "CLO2. Learn web business model analysis - how to map, create and analyze profitability" .
 
-kg:c3 a kg:Course ;
-    rdfs:label "网页设计基础" ;
-    rdfs:comment "了解网页结构和页面呈现。" .
+<https://example.org/curriculum-workforce/evidence/graph-design> a kg:Evidence ;
+    rdfs:label "学习成果 · CLO2" ;
+    kg:course <https://example.org/curriculum-workforce/course/6> ;
+    kg:level 5 ;
+    kg:sourceType "学习成果 · CLO2" ;
+    kg:text "CLO2. Skills - design, model, analyse and evaluate knowledge graphs in different application domains and real-world scenarios." .
 
-<https://example.org/curriculum-workforce/evidence/a1> a kg:Evidence ;
-    kg:sourceType "考核任务" ;
-    kg:text "应用给定的计算方法，用样本投放数据计算转化率并填写效果报告。" .
-
-<https://example.org/curriculum-workforce/evidence/a2> a kg:Evidence ;
-    kg:sourceType "引导练习" ;
-    kg:text "参照给出的解读步骤，说明两组样本指标的差异。" .
-
-<https://example.org/curriculum-workforce/evidence/a3> a kg:Evidence ;
-    kg:sourceType "学习成果" ;
-    kg:text "针对模拟目标受众，比较两个社交渠道的选择依据。" .
-
-<https://example.org/curriculum-workforce/evidence/a4> a kg:Evidence ;
-    kg:sourceType "学习成果" ;
-    kg:text "说明调整发布内容和时间的适用情境。" .
-
-<https://example.org/curriculum-workforce/evidence/a5> a kg:Evidence ;
-    kg:sourceType "课程主题" ;
-    kg:text "课程介绍网页结构和页面呈现。" .
-
-<https://example.org/curriculum-workforce/level/1> a kg:LevelObservation ;
-    kg:action "认识营销指标" ;
-    kg:level 1 ;
-    kg:reason "材料明确列举课程主题，可以记录其覆盖的入门内容。" ;
-    kg:source "目录描述" ;
-    kg:stage "了解" ;
-    kg:text "课程介绍转化率、点击率等常用营销指标。" ;
-    kg:type "主题" .
-
-<https://example.org/curriculum-workforce/level/2> a kg:LevelObservation ;
-    kg:action "解释指标含义" ;
+<https://example.org/curriculum-workforce/evidence/graph-llm> a kg:Evidence ;
+    rdfs:label "课程描述" ;
+    kg:course <https://example.org/curriculum-workforce/course/6> ;
     kg:level 2 ;
-    kg:reason "任务要求解释现象与概念，依据是解释的动作与对象。" ;
-    kg:source "学习目标" ;
-    kg:stage "理解" ;
-    kg:text "说明两组样本转化率的差异，解释指标变化的含义。" ;
-    kg:type "能力" .
+    kg:sourceType "课程描述" ;
+    kg:text "graph querying, large language models in graphs, and graph conformance rules" .
 
-<https://example.org/curriculum-workforce/level/3> a kg:LevelObservation ;
-    kg:action "用方法完成任务" ;
+<https://example.org/curriculum-workforce/evidence/ml-libraries> a kg:Evidence ;
+    rdfs:label "学习成果 · CLO3" ;
+    kg:course <https://example.org/curriculum-workforce/course/7> ;
     kg:level 3 ;
-    kg:reason "任务要求在给定情境里使用现成方法处理数据。" ;
-    kg:source "考核任务" ;
-    kg:stage "应用" ;
-    kg:text "应用给定的计算方法，用样本投放数据计算转化率并填写效果报告。" ;
-    kg:type "能力" .
+    kg:sourceType "学习成果 · CLO3" ;
+    kg:text "Learn how to use the commonly available libraries, packages and tools for ML available" .
 
-<https://example.org/curriculum-workforce/level/4> a kg:LevelObservation ;
-    kg:action "比较并论证选择" ;
+<https://example.org/curriculum-workforce/evidence/transform-teams> a kg:Evidence ;
+    rdfs:label "学习成果 · CLO5" ;
+    kg:course <https://example.org/curriculum-workforce/course/8> ;
+    kg:level 1 ;
+    kg:sourceType "学习成果 · CLO5" ;
+    kg:text "CLO5. Be able to work in teams effectively" .
+
+<https://example.org/curriculum-workforce/evidence/web-standards> a kg:Evidence ;
+    rdfs:label "每周主题" ;
+    kg:course <https://example.org/curriculum-workforce/course/4> ;
+    kg:sourceType "每周主题" ;
+    kg:text "1. Enabling standards and technologies - part 1 (HTML, CSS, and JavaScript)" .
+
+<https://example.org/curriculum-workforce/requirement/developer/delivery> a kg:Requirement ;
+    rdfs:label "自动化测试与交付" ;
+    kg:part <https://example.org/curriculum-workforce/task/developer/delivery/1> ;
+    kg:quote "Implement CI/CD pipelines, automated testing, and DevOps practices for reliable software delivery;" ;
+    kg:role <https://example.org/curriculum-workforce/role/developer> .
+
+<https://example.org/curriculum-workforce/requirement/developer/rag> a kg:Requirement ;
+    rdfs:label "集成 RAG 检索系统" ;
+    kg:part <https://example.org/curriculum-workforce/task/developer/rag/1> ;
+    kg:quote "Develop and integrate RAG (Retrieval-Augmented Generation) systems and AI pipelines, managing vector databases and context windows effectively;" ;
+    kg:role <https://example.org/curriculum-workforce/role/developer> .
+
+<https://example.org/curriculum-workforce/requirement/digital/tracking> a kg:Requirement ;
+    rdfs:label "配置转化追踪" ;
+    kg:part <https://example.org/curriculum-workforce/task/digital/tracking/1> ;
+    kg:quote "Manage social media (WeChat, Xiaohongshu, Douyin, Facebook, Instagram), set & monitor conversion tracking, and update the company website" ;
+    kg:role <https://example.org/curriculum-workforce/role/digital> .
+
+<https://example.org/curriculum-workforce/requirement/project/partners> a kg:Requirement ;
+    rdfs:label "协调项目合作方" ;
+    kg:part <https://example.org/curriculum-workforce/task/project/partners/1> ;
+    kg:quote "Coordinate programmes and account activities, including liaising with external partners, arranging meetings, and supporting vendor management processes." ;
+    kg:role <https://example.org/curriculum-workforce/role/project> .
+
+<https://example.org/curriculum-workforce/requirement/project/powerbi> a kg:Requirement ;
+    rdfs:label "Power BI 可视化" ;
+    kg:part <https://example.org/curriculum-workforce/task/project/powerbi/1> ;
+    kg:quote "Hands-on experience with Power BI for data visualization, reporting, and business insights generation, is a strong plus." ;
+    kg:role <https://example.org/curriculum-workforce/role/project> .
+
+<https://example.org/curriculum-workforce/task/developer/agents/1> a kg:Task ;
+    rdfs:label "实现可控的任务流程" ;
+    kg:practice "做一条包含工具调用、观测日志和失败恢复的多步工作流。" .
+
+<https://example.org/curriculum-workforce/task/digital/research/1> a kg:Task ;
+    rdfs:label "收集市场信息" ;
+    kg:practice "选一个产品，按统一口径收集竞品价格、定位和渠道。" .
+
+<https://example.org/curriculum-workforce/task/project/excel/1> a kg:Task ;
+    rdfs:label "透视表与 Power Query" ;
+    kg:practice "用 Power Query 清洗多张表，再用透视表按月份汇总。" .
+
+<https://example.org/curriculum-workforce/course/7> a kg:Course ;
+    rdfs:label "Course 7" .
+
+<https://example.org/curriculum-workforce/course/8> a kg:Course ;
+    rdfs:label "Course 8" .
+
+<https://example.org/curriculum-workforce/evidence/viz> a kg:Evidence ;
+    rdfs:label "每周主题" ;
+    kg:course <https://example.org/curriculum-workforce/course/3> ;
+    kg:sourceType "每周主题" ;
+    kg:text "2. Exploring and Visualizing Data" .
+
+<https://example.org/curriculum-workforce/evidence/web-cloud> a kg:Evidence ;
+    rdfs:label "学习成果 · CLO3" ;
+    kg:course <https://example.org/curriculum-workforce/course/4> ;
     kg:level 4 ;
-    kg:reason "任务要求基于约束比较方案、评价并说明判断理由。" ;
-    kg:source "案例分析" ;
-    kg:stage "分析与评价" ;
-    kg:text "比较两种渠道方案，对照预算与目标评价各自的利弊，并论证取舍。" ;
-    kg:type "能力" .
+    kg:sourceType "学习成果 · CLO3" ;
+    kg:text "CLO3. Know how to simplify website implementations by using library frameworks and cloud services, and how to optimize the performance and popularity of websites." .
 
-kg:r3 a kg:Requirement ;
-    rdfs:label "网站内容维护" ;
-    rdfs:comment "按编辑审批流程更新生产网站内容。" .
+<https://example.org/curriculum-workforce/requirement/developer/cloud> a kg:Requirement ;
+    rdfs:label "部署可扩展应用" ;
+    kg:part <https://example.org/curriculum-workforce/task/developer/cloud/1>,
+        <https://example.org/curriculum-workforce/task/developer/cloud/2> ;
+    kg:quote "Experienced in deploying scalable apps on AWS, Azure, or GCP (Serverless, Containers/Docker), AI concepts, and DevOps practices (CI/CD, testing);" ;
+    kg:role <https://example.org/curriculum-workforce/role/developer> .
 
-kg:c1 a kg:Course ;
-    rdfs:label "营销数据分析" ;
-    rdfs:comment "用指标读懂营销活动的表现。" .
+<https://example.org/curriculum-workforce/requirement/digital/campaign> a kg:Requirement ;
+    rdfs:label "评估与优化活动" ;
+    kg:part <https://example.org/curriculum-workforce/task/digital/campaign/1>,
+        <https://example.org/curriculum-workforce/task/digital/campaign/2> ;
+    kg:quote "Identify, evaluate, and take actions to improve campaigns' effectiveness" ;
+    kg:role <https://example.org/curriculum-workforce/role/digital> .
 
-kg:c2 a kg:Course ;
-    rdfs:label "社交媒体策略" ;
-    rdfs:comment "理解不同受众与渠道的传播策略。" .
+<https://example.org/curriculum-workforce/requirement/digital/research> a kg:Requirement ;
+    rdfs:label "市场调研与分析" ;
+    kg:part <https://example.org/curriculum-workforce/task/digital/research/1>,
+        <https://example.org/curriculum-workforce/task/digital/research/2> ;
+    kg:quote "Conduct market research with analysis reports" ;
+    kg:role <https://example.org/curriculum-workforce/role/digital> .
 
-kg:r1 a kg:Requirement ;
-    rdfs:label "营销效果评估与优化" ;
-    rdfs:comment "评估营销活动成效，依据结果制定并执行优化措施。" .
+<https://example.org/curriculum-workforce/requirement/digital/site-content> a kg:Requirement ;
+    rdfs:label "更新公司网站" ;
+    kg:part <https://example.org/curriculum-workforce/task/digital/site-content/1> ;
+    kg:quote "Manage social media (WeChat, Xiaohongshu, Douyin, Facebook, Instagram), set & monitor conversion tracking, and update the company website" ;
+    kg:role <https://example.org/curriculum-workforce/role/digital> .
 
-kg:r2 a kg:Requirement ;
-    rdfs:label "社交渠道运营" ;
-    rdfs:comment "制定社交渠道策略，负责实际发布、互动和持续运营。" .
+<https://example.org/curriculum-workforce/requirement/digital/social> a kg:Requirement ;
+    rdfs:label "运营社媒账号" ;
+    kg:part <https://example.org/curriculum-workforce/task/digital/social/1>,
+        <https://example.org/curriculum-workforce/task/digital/social/2> ;
+    kg:quote "Manage social media (WeChat, Xiaohongshu, Douyin, Facebook, Instagram), set & monitor conversion tracking, and update the company website" ;
+    kg:role <https://example.org/curriculum-workforce/role/digital> .
+
+<https://example.org/curriculum-workforce/task/developer/cloud/1> a kg:Task ;
+    rdfs:label "用云服务改进 Web 实现" ;
+    kg:practice "比较托管与容器方案，选定可扩容的架构。" .
+
+<https://example.org/curriculum-workforce/task/developer/cloud/2> a kg:Task ;
+    rdfs:label "实践云端部署与维护" ;
+    kg:practice "部署到指定云平台，记录负载、告警和回滚方案。" .
+
+<https://example.org/curriculum-workforce/task/developer/delivery/1> a kg:Task ;
+    rdfs:label "配置测试与发布流程" ;
+    kg:practice "给 Web 项目配置一条自动测试、构建和部署流程。" .
+
+<https://example.org/curriculum-workforce/task/developer/fullstack/2> a kg:Task ;
+    rdfs:label "用指定技术栈开发与维护" ;
+    kg:practice "用 Python API 加一个指定前端框架做可部署的应用。" .
+
+<https://example.org/curriculum-workforce/task/developer/rag/1> a kg:Task ;
+    rdfs:label "实现向量检索与上下文管理" ;
+    kg:practice "把文档入库，接入检索和引用，给召回与回答设定测试样例。" .
+
+<https://example.org/curriculum-workforce/task/digital/campaign/1> a kg:Task ;
+    rdfs:label "用营销指标评估活动" ;
+    kg:practice "练习选择营销指标，并写一份活动效果评估。" .
+
+<https://example.org/curriculum-workforce/task/digital/campaign/2> a kg:Task ;
+    rdfs:label "实施优化并验证结果" ;
+    kg:practice "做一次小型 A/B 测试，记录调整前后的效果。" .
+
+<https://example.org/curriculum-workforce/task/digital/social/1> a kg:Task ;
+    rdfs:label "分析并应用社媒策略" ;
+    kg:practice "选一个平台和业务场景，写出内容策略与指标。" .
+
+<https://example.org/curriculum-workforce/task/digital/social/2> a kg:Task ;
+    rdfs:label "实操品牌账号" ;
+    kg:practice "运营一个真实或练习账号，记录排期、发布与复盘。" .
+
+<https://example.org/curriculum-workforce/task/digital/tracking/1> a kg:Task ;
+    rdfs:label "配置并监测追踪" ;
+    kg:practice "在测试页面配置转化事件，再检查漏斗是否正确记录。" .
+
+<https://example.org/curriculum-workforce/task/project/data-report/2> a kg:Task ;
+    rdfs:label "制作业务看板" ;
+    kg:practice "把分析结果做成交互看板，并写明看板支持的决策。" .
+
+<https://example.org/curriculum-workforce/task/project/gtm/1> a kg:Task ;
+    rdfs:label "为 Web 应用选技术方案" ;
+    kg:practice "给一个业务需求写技术备选方案和取舍。" .
+
+<https://example.org/curriculum-workforce/task/project/partners/1> a kg:Task ;
+    rdfs:label "安排协作并推进交付" ;
+    kg:practice "组织一次跨团队项目，记录里程碑、会议行动项和风险。" .
+
+<https://example.org/curriculum-workforce/task/project/powerbi/1> a kg:Task ;
+    rdfs:label "在 Power BI 交付报表" ;
+    kg:practice "做一份 Power BI 报表，设置模型关系和可交互筛选。" .
+
+<https://example.org/curriculum-workforce/course/6> a kg:Course ;
+    rdfs:label "Course 6" .
+
+<https://example.org/curriculum-workforce/evidence/marketing-plan> a kg:Evidence ;
+    rdfs:label "学习成果 · CLO1" ;
+    kg:course <https://example.org/curriculum-workforce/course/1> ;
+    kg:level 2 ;
+    kg:sourceType "学习成果 · CLO1" ;
+    kg:text "CLO1. Understand the key components of an interactive marketing strategy: identification, differentiation, interaction, and customization" .
+
+<https://example.org/curriculum-workforce/evidence/media> a kg:Evidence ;
+    rdfs:label "学习成果 · CLO3" ;
+    kg:course <https://example.org/curriculum-workforce/course/2> ;
+    kg:level 3 ;
+    kg:sourceType "学习成果 · CLO3" ;
+    kg:text "CLO3. Analyze and use social and mobile media strategies in light of their adaptability to specific workplace contexts" .
+
+<https://example.org/curriculum-workforce/evidence/metrics> a kg:Evidence ;
+    rdfs:label "每周主题" ;
+    kg:course <https://example.org/curriculum-workforce/course/1> ;
+    kg:sourceType "每周主题" ;
+    kg:text "3. Metrics for Interactive Marketing" .
+
+<https://example.org/curriculum-workforce/evidence/mining> a kg:Evidence ;
+    rdfs:label "学习成果 · CLO3" ;
+    kg:course <https://example.org/curriculum-workforce/course/3> ;
+    kg:level 4 ;
+    kg:sourceType "学习成果 · CLO3" ;
+    kg:text "CLO3. Apply and interpret data analytic approaches to solve business problems, and assess the strengths and weaknesses of these data analytic approaches" .
+
+<https://example.org/curriculum-workforce/evidence/web-tools> a kg:Evidence ;
+    rdfs:label "学习成果 · CLO2" ;
+    kg:course <https://example.org/curriculum-workforce/course/4> ;
+    kg:level 5 ;
+    kg:sourceType "学习成果 · CLO2" ;
+    kg:text "CLO2. Be able to identify appropriate approaches and tools for building websites based on project needs." .
+
+<https://example.org/curriculum-workforce/requirement/developer/fullstack> a kg:Requirement ;
+    rdfs:label "构建全栈 Web 应用" ;
+    kg:part <https://example.org/curriculum-workforce/task/developer/fullstack/1>,
+        <https://example.org/curriculum-workforce/task/developer/fullstack/2> ;
+    kg:quote "Design, develop, and maintain full-stack applications (backend in Python, frontend in React/Next.js/Vue.Js);" ;
+    kg:role <https://example.org/curriculum-workforce/role/developer> .
+
+<https://example.org/curriculum-workforce/requirement/project/data-report> a kg:Requirement ;
+    rdfs:label "业务分析与看板" ;
+    kg:part <https://example.org/curriculum-workforce/task/project/data-report/1>,
+        <https://example.org/curriculum-workforce/task/project/data-report/2> ;
+    kg:quote "Analyze business data and prepare insightful reports, dashboards, and presentations to support strategic planning and decision-making." ;
+    kg:role <https://example.org/curriculum-workforce/role/project> .
+
+<https://example.org/curriculum-workforce/requirement/project/gtm> a kg:Requirement ;
+    rdfs:label "应用迭代与增长" ;
+    kg:part <https://example.org/curriculum-workforce/task/project/gtm/1>,
+        <https://example.org/curriculum-workforce/task/project/gtm/2> ;
+    kg:quote "Support the development and enhancement of business applications, while contributing to go-to-market (GTM) initiatives and business growth strategies." ;
+    kg:role <https://example.org/curriculum-workforce/role/project> .
+
+<https://example.org/curriculum-workforce/task/developer/fullstack/1> a kg:Task ;
+    rdfs:label "设计网站实现方案" ;
+    kg:practice "为一项用户需求选前后端技术方案，写出关键接口。" .
+
+<https://example.org/curriculum-workforce/task/digital/research/2> a kg:Task ;
+    rdfs:label "分析数据并解释结果" ;
+    kg:practice "用调研数据写一页分析简报，给出一条可执行建议。" .
+
+<https://example.org/curriculum-workforce/task/digital/site-content/1> a kg:Task ;
+    rdfs:label "更新并发布网站内容" ;
+    kg:practice "用 CMS 更新一页内容，检查预览并练习发布。" .
+
+<https://example.org/curriculum-workforce/task/project/data-report/1> a kg:Task ;
+    rdfs:label "分析业务数据" ;
+    kg:practice "用一个业务指标描述问题、拆解数据并解释结果。" .
+
+<https://example.org/curriculum-workforce/task/project/gtm/2> a kg:Task ;
+    rdfs:label "制定上线与增长计划" ;
+    kg:practice "为小型产品写上线计划，列出目标用户、渠道和验证指标。" .
+
+<https://example.org/curriculum-workforce/course/5> a kg:Course ;
+    rdfs:label "Course 5" .
+
+<https://example.org/curriculum-workforce/evidence/web-intro> a kg:Evidence ;
+    rdfs:label "每周主题" ;
+    kg:course <https://example.org/curriculum-workforce/course/5> ;
+    kg:level 1 ;
+    kg:sourceType "每周主题" ;
+    kg:text "Web Design, Implementation and Testing" .
+
+<https://example.org/curriculum-workforce/course/2> a kg:Course ;
+    rdfs:label "Course 2" .
+
+<https://example.org/curriculum-workforce/role/developer> a kg:Role ;
+    rdfs:label "AI 全栈开发工程师" .
+
+<https://example.org/curriculum-workforce/role/digital> a kg:Role ;
+    rdfs:label "数字营销专员" .
+
+<https://example.org/curriculum-workforce/role/project> a kg:Role ;
+    rdfs:label "创新科技项目专员" .
+
+<https://example.org/curriculum-workforce/course/3> a kg:Course ;
+    rdfs:label "Course 3" .
+
+<https://example.org/curriculum-workforce/course/1> a kg:Course ;
+    rdfs:label "Course 1" .
+
+<https://example.org/curriculum-workforce/course/4> a kg:Course ;
+    rdfs:label "Course 4" .

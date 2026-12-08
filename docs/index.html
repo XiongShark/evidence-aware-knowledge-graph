@@ -3,196 +3,273 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>课程—岗位能力对标 · Evidence-Aware Knowledge Graph</title>
-  <meta name="description" content="从学过的课程看岗位方向，从目标岗位找下一门课。每条判断都能查看支持范围、能力缺口和证据出处。">
-  <link rel="canonical" href="https://xiongshark.github.io/evidence-aware-knowledge-graph/">
-  <meta property="og:title" content="课程—岗位能力对标">
-  <meta property="og:description" content="从学过的课程看岗位方向，从目标岗位找下一门课。查看每条判断的证据与边界。">
+  <meta name="theme-color" content="#08090c">
+  <meta name="description" content="选课？选岗？从目标岗位选课，从学过的课发现可尝试的岗位。">
   <meta property="og:type" content="website">
+  <meta property="og:title" content="选课？选岗？ · 课岗图谱">
+  <meta property="og:description" content="从课程找岗位，从岗位选课程。比较岗位需求和课程大纲，找到下一步。">
+  <link rel="canonical" href="https://xiongshark.github.io/evidence-aware-knowledge-graph/">
   <meta property="og:url" content="https://xiongshark.github.io/evidence-aware-knowledge-graph/">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:image" content="https://xiongshark.github.io/evidence-aware-knowledge-graph/share.png">
+  <meta property="og:image" content="https://xiongshark.github.io/evidence-aware-knowledge-graph/share.png?v=7f992af9b11a">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="从课程看岗位，从目标岗位选课。">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="课程—岗位能力对标">
-  <meta name="twitter:description" content="从学过的课程看岗位方向，从目标岗位找下一门课。查看每条判断的证据与边界。">
-  <meta name="twitter:image" content="https://xiongshark.github.io/evidence-aware-knowledge-graph/share.png">
+  <meta name="twitter:title" content="选课？选岗？ · 课岗图谱">
+  <meta name="twitter:description" content="从课程找岗位，从岗位选课程。比较岗位需求和课程大纲，找到下一步。">
+  <meta name="twitter:image" content="https://xiongshark.github.io/evidence-aware-knowledge-graph/share.png?v=7f992af9b11a">
   <meta name="twitter:image:alt" content="从课程看岗位，从目标岗位选课。">
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./app.js" defer></script>
+  <title>星光潮汐 · 课岗图谱</title>
+  <link rel="stylesheet" href="styles.css?v=973078a455eb">
+  <script defer src="data/atlas.js?v=9db505eab447"></script>
+  <script defer src="sound.js?v=1b1cd4f3622d"></script>
+  <script defer src="tide.js?v=1b80acccc3b6"></script>
+  <script defer src="app.js?v=1e67e17e9872"></script>
+  <noscript><style>.requires-js { display: none !important; }</style></noscript>
 </head>
-<body>
+<body data-scene="intro">
   <header class="topbar">
-    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">✣</span> 课程—岗位能力对标</a>
-    <nav aria-label="主导航">
-      <a href="#explore">对标体验</a>
-      <a href="#levels">证据等级</a>
-      <a href="#technical">技术实现</a>
-      <a href="https://github.com/XiongShark/evidence-aware-knowledge-graph">GitHub</a>
-      <a href="./data/graph.ttl" download>下载图谱</a>
+    <a class="brand" href="#match" data-route="match">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>课岗图谱</span>
+    </a>
+    <nav aria-label="页面" class="requires-js">
+      <a href="#match" data-route="match" aria-current="page">探索</a>
+      <a href="#technical" data-route="technical">技术</a>
     </nav>
+    <div class="top-actions">
+      <a class="github-link" href="https://github.com/XiongShark/evidence-aware-knowledge-graph">GitHub</a>
+      <button class="sound-control requires-js" id="sound" type="button" aria-label="音乐和音效" title="播放音乐和音效" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 17V5.5l11-2V15M9 8.5l11-2"/>
+          <ellipse cx="6" cy="17.5" rx="3" ry="2.3"/><ellipse cx="17" cy="15.5" rx="3" ry="2.3"/>
+          <path class="mute-slash" d="M3 3l18 18"/>
+        </svg>
+      </button>
+    </div>
   </header>
-  <main id="top">
-    <section class="intro" id="intro" aria-labelledby="headline">
-      <div class="intro-copy">
-        <div class="hero-switch" id="hero-switch" role="group" aria-label="选择探索方向" hidden>
-          <button type="button" data-direction="course" aria-pressed="true">从课程找方向</button>
-          <button type="button" data-direction="requirement" aria-pressed="false">按目标岗位选课</button>
-        </div>
-        <div id="hero-copy">
-          <h1 id="headline">学完这门课，<br>我能往哪走？</h1>
-          <p id="intro-description">从学过的课程出发，看它能支持哪些岗位任务，再决定下一步往哪里走。</p>
-        </div>
-        <a class="primary-link hero-link" id="begin-route" href="#explore">探索课程路线 <span aria-hidden="true">↗</span></a>
-        <p class="intro-note">以数字营销方向为例。示例课程与岗位要求均已匿名化。</p>
+
+  <main class="stage" id="stage">
+    <div class="tide" aria-hidden="true">
+      <canvas id="tide-canvas"></canvas>
+    </div>
+    <div class="tide-light" aria-hidden="true"></div>
+    <canvas class="starlight" id="starlight" aria-hidden="true"></canvas>
+    <div class="arrival-light" id="arrival-light" aria-hidden="true"></div>
+    <section class="scene intro" id="scene-intro" aria-labelledby="intro-title">
+      <h1 id="intro-title" class="sr-only" tabindex="-1">选课？选岗？</h1>
+      <div class="intents requires-js">
+        <button type="button" class="intent intent-courses" data-route="story-course" data-shared="intent" data-tone="warm">
+          <span class="intent-flare" aria-hidden="true"></span>
+          <span class="intent-label">选课<span>？</span></span>
+          <span class="intent-caption">我有心仪的岗位，但不知道该选什么课。</span>
+        </button>
+        <button type="button" class="intent intent-roles" data-route="story-role" data-shared="intent" data-tone="cool">
+          <span class="intent-flare" aria-hidden="true"></span>
+          <span class="intent-label">选岗<span>？</span></span>
+          <span class="intent-caption">我选了这些课，想看看以后适合尝试哪些岗位。</span>
+        </button>
       </div>
-      <div class="route-stage" id="route-stage" aria-label="探索路线预览">
-        <div class="stage-grid" aria-hidden="true"></div>
-        <canvas id="route-canvas" aria-hidden="true"></canvas>
-        <div class="stage-content">
-          <div class="stage-head"><span id="stage-label">选择一门课程</span><span class="stage-index" id="stage-index">01 / 03</span></div>
-          <div class="stage-picks" id="stage-picks" role="group" aria-label="选择预览起点" hidden></div>
-          <div class="stage-result" id="stage-result" aria-live="polite">
-            <p class="stage-caption">从课程出发</p>
-            <h2>营销数据分析</h2>
-            <p>对应营销效果评估与优化。</p>
-          </div>
-        </div>
-      </div>
-      <a class="hero-scroll" href="#explore">向下探索 <span aria-hidden="true">↓</span></a>
+      <noscript><p class="no-script">电子营销课程覆盖用于评估活动表现的营销指标。数字营销专员还需要执行优化并验证结果。</p></noscript>
     </section>
 
-    <section id="explore" class="section explorer" data-reveal aria-labelledby="explore-heading">
-      <div class="section-heading">
-        <h2 id="explore-heading">把路线拆开看</h2>
-        <p>点选一条判断，看课程能支持到哪，以及还缺什么证据。</p>
+    <section class="scene story" id="scene-story" aria-labelledby="story-title" hidden>
+      <div class="scene-heading">
+        <h1 id="story-title" tabindex="-1"></h1>
+        <a class="plain-link" href="#match" data-route="match">换个起点</a>
       </div>
-      <div id="interactive-tools" class="toolbar" hidden>
-        <div class="segmented" role="group" aria-label="选择对标视角">
-          <button type="button" data-direction="course" aria-pressed="true">学完这门课，对应哪些岗位要求？</button>
-          <button type="button" data-direction="requirement" aria-pressed="false">这项岗位要求，哪些课能帮上忙？</button>
+
+      <div class="story-frame" id="story-frame">
+        <svg class="story-lines" id="story-lines" aria-hidden="true" focusable="false">
+          <path pathLength="1"></path>
+          <path pathLength="1"></path>
+        </svg>
+        <div class="story-node">
+          <i class="story-star" id="story-source-spark" aria-hidden="true"></i>
+          <div class="story-copy" id="story-source"></div>
+        </div>
+        <div class="story-node" aria-hidden="true">
+          <i class="story-star" aria-hidden="true"></i>
+          <div class="story-copy" id="story-entity"></div>
+        </div>
+        <div class="story-node" aria-hidden="true">
+          <i class="story-star" aria-hidden="true"></i>
+          <div class="story-copy" id="story-target"></div>
         </div>
       </div>
-      <div class="filters" id="route-filters" hidden>
-        <label class="filter"><span id="entry-label">课程</span><select id="entry-filter" aria-labelledby="entry-label"></select></label>
-        <label class="filter">支持程度
-          <select id="support-filter">
-            <option value="all">全部判断</option>
-            <option value="supported">支持明确</option>
-            <option value="partial">部分支持</option>
-            <option value="related">仅相关</option>
-          </select>
-        </label>
-      </div>
-      <div class="explorer-body" id="explorer-body">
-        <div class="graph" id="graph" hidden>
-          <canvas id="edges" aria-hidden="true"></canvas>
-          <div id="columns" class="columns"></div>
+      <p class="story-summary" id="story-summary" aria-hidden="true"></p>
+
+      <div class="story-footer">
+        <nav class="story-steps" id="story-steps" aria-label="短片进度">
+          <button type="button">原文</button>
+          <button type="button">提炼</button>
+          <button type="button">连线</button>
+          <button type="button">结论</button>
+        </nav>
+        <div class="story-actions">
+          <button class="plain-link" id="story-toggle" type="button">暂停</button>
+          <a class="button action" id="story-continue" href="#match-role" data-route="match-role">跳到匹配</a>
         </div>
-        <aside class="details" aria-labelledby="detail-title">
-          <p class="eyebrow">对标判断</p>
-          <div id="detail" aria-live="polite">
-            <p class="status-badge supported">支持明确</p>
-            <h3 id="detail-title">评估营销效果</h3>
-            <p class="route">营销数据分析 → 营销效果评估与优化</p>
-            <div class="comparison">
-              <div><h4>支持到哪</h4><p>课程要求用给定方法计算指标，并据此填写一份有明确范围的营销效果报告。</p></div>
-              <div><h4>还缺什么</h4><p>真实投放中的预算决策、执行优化和监测结果，还需要项目或实务证据。</p></div>
-            </div>
-            <a class="level-link" href="#level-3">查看 L3 等级示例</a>
-            <details class="source"><summary>查看两侧出处</summary>
-              <dl><dt>课程 · 考核任务</dt><dd>应用给定的计算方法，用样本投放数据计算转化率并填写效果报告。</dd>
-                <dt>岗位 · 岗位描述</dt><dd>评估营销活动成效，依据结果制定并执行优化措施。</dd></dl>
-              <p class="footnote">两段引文均为匿名演示材料。</p>
+      </div>
+    </section>
+
+    <section class="scene match" id="scene-match" aria-labelledby="match-title" hidden>
+      <div class="scene-heading">
+        <h1 id="match-title" tabindex="-1"></h1>
+        <a class="plain-link" href="#match" data-route="match">换个起点</a>
+      </div>
+      <div class="pairing" id="pairing">
+        <svg class="connections" id="connections" aria-hidden="true" focusable="false"></svg>
+        <div class="orbit-lane">
+          <h2 id="source-title"></h2>
+          <div class="deck">
+            <div class="deck-track" id="source-list" role="group" aria-labelledby="source-title"></div>
+          </div>
+        </div>
+        <div class="orbit-lane">
+          <div class="orbit-heading">
+            <h2 id="target-title"></h2>
+            <details class="score-guide"><summary aria-label="岗位需求覆盖率怎么计算">岗位需求覆盖</summary>
+              <p>百分比表示本页列出的岗位需求细项中，有课程证据明确覆盖的比例。同一细项只计一次。</p>
             </details>
           </div>
+          <div class="deck">
+            <div class="deck-track" id="target-list" role="group" aria-labelledby="target-title"></div>
+          </div>
+        </div>
+      </div>
+      <div class="match-footer">
+        <button class="button action" id="enter-scanner" type="button">查看匹配</button>
+        <p id="match-note" role="status"></p>
+      </div>
+    </section>
+
+    <section class="scene scanner" id="scene-scanner" aria-labelledby="scanner-title" hidden>
+      <div class="scene-heading">
+        <h1 id="scanner-title" tabindex="-1"></h1>
+        <a class="plain-link" id="back-to-pair" href="#match-course" data-route="match-course">返回卡牌</a>
+      </div>
+      <div class="scan-grid">
+        <aside class="inventory" aria-labelledby="inventory-title">
+          <div id="course-recommendations" hidden>
+            <h2>推荐课程</h2>
+            <div id="course-ranking" class="ranking"></div>
+          </div>
+          <div class="inventory-heading">
+            <h2 id="inventory-title">已选课程 <span id="selected-count"></span></h2>
+            <button class="plain-link" id="clear" type="button">清空</button>
+          </div>
+          <div id="course-tray" class="course-tray"></div>
+          <button class="button quiet library-launch" id="open-scan-library" type="button">选课程</button>
         </aside>
+
+        <div class="scan-results">
+          <div id="role-recommendations">
+            <h2>可尝试岗位</h2>
+            <div id="role-ranking" class="ranking"></div>
+          </div>
+          <p class="scan-empty" id="scan-empty" hidden></p>
+          <div id="result-detail" class="result-detail" hidden>
+            <div class="scan-role" id="scan-role">
+              <div><p class="kicker" id="comparison-caption"></p><h2 id="role-name"></h2><p id="role-description"></p></div>
+              <div class="scan-score">
+                <strong id="coverage-percent">0%</strong>
+                <details class="score-guide"><summary aria-label="岗位需求覆盖率怎么计算">岗位需求覆盖</summary>
+                  <p>按本页有明确课程证据的岗位需求细项计算。部分覆盖和主题相关会在详情中标注。</p>
+                </details>
+                <div class="coverage-rail" aria-hidden="true"><i id="coverage-meter"></i></div>
+              </div>
+            </div>
+            <div class="requirements-head">
+              <h2>岗位需求</h2>
+              <button type="button" class="button quiet" id="gap-filter" aria-pressed="false">看怎么补</button>
+            </div>
+            <div id="requirements" class="requirements"></div>
+            <p class="scan-empty" id="no-gaps" hidden>当前展示的岗位需求均已有课程证据覆盖。</p>
+          </div>
+          <p class="sr-only" id="scan-status" role="status"></p>
+        </div>
       </div>
-      <p class="footnote" id="result-count" role="status"></p>
-      <noscript><p class="footnote">上方是静态案例。启用 JavaScript 后可以切换视角和筛选。</p></noscript>
     </section>
 
-    <section id="levels" class="section levels" data-reveal aria-labelledby="levels-heading">
-      <div class="section-heading">
-        <h2 id="levels-heading">学到了什么程度？</h2>
-        <p>点亮一个等级，看看同一个主题在五层任务里分别要求做什么。</p>
+    <section class="scene depth" id="scene-depth" aria-labelledby="depth-title" hidden>
+      <div class="scene-heading">
+        <h1 id="depth-title" tabindex="-1">课程怎么分级？</h1>
+        <a class="plain-link" href="#scanner" data-route="scanner" id="back-from-depth">返回匹配</a>
       </div>
-      <div id="level-list" class="level-list" role="group" aria-label="选择证据等级" hidden></div>
-      <div id="level-detail" class="level-detail" aria-live="polite" hidden></div>
-      <div id="static-levels" class="static-levels">
-        <article id="level-1"><h3>L1 · 了解</h3><p>认识营销指标</p></article>
-        <article id="level-2"><h3>L2 · 理解</h3><p>解释指标含义</p></article>
-        <article id="level-3"><h3>L3 · 应用</h3><p>用方法完成任务</p></article>
-        <article id="level-4"><h3>L4 · 分析与评价</h3><p>比较并论证选择</p></article>
-        <article id="level-5"><h3>L5 · 设计与创造</h3><p>设计一套实验方案</p></article>
+      <div class="depth-panel" id="depth-panel">
+        <div class="depth-display" aria-hidden="true">
+          <div class="depth-rings"></div>
+          <span id="depth-index">L3</span>
+        </div>
+        <div class="depth-quote">
+          <p class="kicker" id="level-action"></p>
+          <h2 id="level-title"></h2>
+          <p id="level-source"></p>
+          <div id="level-quote"></div>
+          <p class="depth-reason" id="level-reason"></p>
+        </div>
       </div>
-      <p class="footnote">每一级的任务都是独立匿名示例。这里的五级衡量课程任务深度，图谱中的三类支持判断衡量课程和岗位要求之间的关系。</p>
-      <p class="level-boundary"><strong>课程任务深度 ≠ 个人掌握程度</strong>。个人能否胜任仍需通过其实际表现、作品或实务经验核验。</p>
+      <div class="depth-controls">
+        <label class="sr-only" for="level">课程等级</label>
+        <input type="range" id="level" min="1" max="5" step="1" value="3">
+        <div class="ticks" id="ticks" aria-label="课程等级"></div>
+        <p class="muted">课程等级以本条大纲证据为依据。</p>
+      </div>
     </section>
 
-    <section id="technical" class="section technique" data-reveal aria-labelledby="technical-heading">
-      <div class="section-heading">
-        <h2 id="technical-heading">技术实现</h2>
-        <a class="primary-link technical-download" href="./data/graph.ttl" download>下载匿名 RDF</a>
+    <section class="scene technical" id="scene-technical" aria-labelledby="tech-title" hidden>
+      <div class="scene-heading">
+        <div><span class="kicker">技术</span><h1 id="tech-title" tabindex="-1">图谱怎么跑？</h1></div>
+        <div class="tech-links">
+          <a class="button quiet" href="data/graph.ttl" download="course-to-role.ttl">下载 RDF</a>
+        </div>
       </div>
-      <div class="technical-grid">
-        <article>
-          <h3>建模与溯源</h3>
-          <p>课程和岗位分别维护 SKOS 能力词表，通过带复核状态的能力映射建立联系。RDF 将断言和支持判断建成独立资源，支持从判断回溯两侧的证据与来源偏移。OWL 定义分类和关系，SHACL 检查必填信息与证据引用。</p>
-          <p>同一岗位要求可拆出多条判断。汇总时按原始要求标识去重，保留各自的支持范围和欠缺条件。</p>
-        </article>
-        <article>
-          <h3>项目验证范围</h3>
-          <p>候选图谱覆盖 <strong>33 门课程、100 个岗位实例</strong>。百岗候选图按既定策略保留 1,714 条警告，SHACL 违规为 0。另在历史五岗基线上验证了 18 个注入故障及其恢复。两项实验范围各自独立。</p>
-          <p>网页中的匿名样例用于展示决策流程。约束通过说明数据结构满足校验条件，判断内容仍需结合来源复核。</p>
-        </article>
+      <div class="stats" aria-label="原项目规模">
+        <div><strong>33</strong><span>门课程</span></div>
+        <div><strong>100</strong><span>个岗位</span></div>
+        <p>课程与岗位在任务层对齐<br><span>RDF · OWL · SKOS</span></p>
       </div>
-      <details class="code-example">
-        <summary>SHACL · 每条判断须有证据和边界说明</summary>
-        <pre><code data-snippet="shape">@prefix kg: &lt;https://example.org/curriculum-workforce/&gt; .
-@prefix sh: &lt;http://www.w3.org/ns/shacl#&gt; .
-@prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
-
-kg:AssessmentShape a sh:NodeShape ;
-    sh:targetClass kg:Assessment ;
-    sh:property [ sh:path kg:evidence ; sh:class kg:Evidence ;
-                  sh:minCount 1 ; sh:maxCount 1 ] ;
-    sh:property [ sh:path kg:limitation ; sh:datatype xsd:string ;
-                  sh:minLength 1 ; sh:minCount 1 ; sh:maxCount 1 ] .</code></pre>
-        <p><a href="https://github.com/XiongShark/evidence-aware-knowledge-graph/blob/main/demo/shapes.ttl">查看完整的验证规则</a></p>
-      </details>
-      <details class="code-example">
-        <summary>SPARQL · 查找部分支持的要求及缺口</summary>
-        <pre><code data-snippet="partial">PREFIX kg: &lt;https://example.org/curriculum-workforce/&gt;
-PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
-
-SELECT ?requirement ?course ?judgment ?gap
-WHERE {
-  ?assessment a kg:Assessment ;
-              kg:status &quot;partial&quot; ;
-              kg:requirement/rdfs:label ?requirement ;
-              kg:course/rdfs:label ?course ;
-              rdfs:label ?judgment ;
-              kg:limitation ?gap .
-}
-ORDER BY ?requirement ?judgment</code></pre>
-        <p>匿名样例中返回 3 条判断，涉及 2 项原始岗位要求。</p>
-      </details>
-      <details class="code-example">
-        <summary>SPARQL · 区分判断条数与原始要求数</summary>
-        <pre><code data-snippet="counts">PREFIX kg: &lt;https://example.org/curriculum-workforce/&gt;
-SELECT (COUNT(DISTINCT ?assessment) AS ?assessments)
-       (COUNT(DISTINCT ?requirement) AS ?requirements)
-WHERE {
-  ?assessment a kg:Assessment ;
-              kg:requirement ?requirement .
-}</code></pre>
-        <p>匿名样例中 5 条判断去重后对应 3 项原始岗位要求。</p>
-      </details>
+      <div class="terminal">
+        <div class="terminal-bar">
+          <div class="query-controls" aria-label="查询示例">
+            <button type="button" data-query="gaps">岗位需求缺口</button>
+            <button type="button" data-query="evidence">两侧原文</button>
+            <button type="button" data-query="shacl">SHACL</button>
+          </div>
+          <button type="button" class="button action run" id="run">运行</button>
+        </div>
+        <div class="terminal-bar terminal-views">
+          <span id="terminal-status" role="status"></span>
+          <div class="query-controls" aria-label="显示格式" id="formats">
+            <button data-format="code" type="button">代码</button>
+            <button data-format="table" type="button">表格</button>
+            <button data-format="json" type="button">JSON</button>
+          </div>
+        </div>
+        <div class="terminal-content" id="terminal-content" tabindex="0" aria-label="查询代码或结果"></div>
+      </div>
     </section>
   </main>
-  <footer><span>课程—岗位能力对标</span><span> · Evidence-Aware Knowledge Graph</span></footer>
+
+  <dialog id="library" class="drawer" aria-labelledby="library-title">
+    <div class="drawer-head">
+      <div><h2 id="library-title">课程库</h2><p id="library-hint"></p></div>
+      <form method="dialog"><button class="close" type="submit" aria-label="关闭课库" autofocus>×</button></form>
+    </div>
+    <div class="drawer-content library-list" id="library-list"></div>
+    <div class="drawer-footer">
+      <p id="library-status" role="status"></p>
+      <form method="dialog"><button class="button action" id="library-done" type="submit">完成</button></form>
+    </div>
+  </dialog>
+  <dialog id="evidence" class="drawer evidence" aria-labelledby="evidence-title">
+    <div class="drawer-head">
+      <div><p id="evidence-role" class="kicker"></p><h2 id="evidence-title"></h2></div>
+      <form method="dialog"><button class="close" type="submit" aria-label="关闭原文" autofocus>×</button></form>
+    </div>
+    <div class="drawer-content" id="evidence-content"></div>
+  </dialog>
 </body>
 </html>

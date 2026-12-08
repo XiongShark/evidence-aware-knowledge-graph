@@ -7,6 +7,7 @@ kg:AssessmentShape
     sh:targetClass kg:Assessment ;
     sh:property [ sh:path kg:course ; sh:class kg:Course ; sh:minCount 1 ; sh:maxCount 1 ] ;
     sh:property [ sh:path kg:requirement ; sh:class kg:Requirement ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path kg:task ; sh:class kg:Task ; sh:minCount 1 ; sh:maxCount 1 ] ;
     sh:property [ sh:path kg:status ; sh:in ("supported" "partial" "related") ; sh:minCount 1 ; sh:maxCount 1 ] ;
     sh:property [ sh:path kg:evidence ; sh:class kg:Evidence ; sh:minCount 1 ; sh:maxCount 1 ] ;
     sh:property [ sh:path kg:limitation ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ; sh:maxCount 1 ] .
@@ -16,3 +17,8 @@ kg:EvidenceShape
     sh:targetClass kg:Evidence ;
     sh:property [ sh:path kg:sourceType ; sh:minLength 1 ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
     sh:property [ sh:path kg:text ; sh:minLength 1 ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+kg:RequirementShape
+    a sh:NodeShape ;
+    sh:targetClass kg:Requirement ;
+    sh:property [ sh:path kg:quote ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ; sh:maxCount 1 ] .
