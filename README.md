@@ -1,6 +1,6 @@
 # 选课？选岗？ · 课岗图谱
 
-[体验星光潮汐版](https://xiongshark.github.io/evidence-aware-knowledge-graph/) · [下载示例图谱](docs/data/graph.ttl) · [查看上一版](https://github.com/XiongShark/evidence-aware-knowledge-graph/tree/pages-before-starlight)
+[体验星光潮汐版](https://xiongshark.github.io/evidence-aware-knowledge-graph/) · [下载示例图谱](docs/data/graph.ttl) · [查看上一版](https://github.com/XiongShark/evidence-aware-knowledge-graph/tree/1b82cc5fe1dd3249b9dd5ca4dff18bcd7b9970c7)
 
 一个基于知识图谱的课程与岗位匹配工具。你可以从目标岗位反推该学什么课，也可以从学过的课程探索适合尝试的岗位。对照课程大纲和岗位要求，就能看清课程覆盖了哪些能力，下一步还需要补什么。
 
